@@ -1,0 +1,29 @@
+{% extends "admin/base.html" %}
+{% load static i18n %}
+
+{% block extrahead %}
+    {{ block.super }}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/admin.css' %}">
+{% endblock %}
+
+{% block title %}{{ site_title|default:_('Transfer Vienna Admin') }}{% endblock %}
+
+{% block branding %}
+    <a href="{% url 'admin:index' %}" class="admin-site-branding">
+        <img src="{% static 'images/logos/Visit_Vienna2-Photoroom.png' %}" alt="Transfer Vienna" class="admin-site-branding-logo">
+        <div class="admin-site-branding-text">
+            <span class="admin-site-title">{{ site_title|default:_('Transfer Vienna Admin') }}</span>
+            <span class="admin-site-tagline">{{ site_header|default:_('Premium transfer management') }}</span>
+        </div>
+    </a>
+{% endblock %}
+
+{% block footer %}
+    <div class="admin-site-footer">
+        <p>Transfer Vienna — Премиум трансферы в Вене</p>
+    </div>
+{% endblock %}

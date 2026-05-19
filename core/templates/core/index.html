@@ -1,0 +1,626 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Premium Transfer Vienna - Трансферы в Вене{% endblock %}
+
+{% block content %}
+<!-- TOP BAR -->
+<div class="top-bar">
+    <div class="container">
+        <div class="top-bar-content">
+{% if site_settings.email %}
+            <a href="mailto:{{ site_settings.email }}" class="top-bar-item">
+                <i class="fas fa-envelope"></i>
+                <span>{{ site_settings.email }}</span>
+            </a>
+            <span class="top-bar-divider">|</span>
+{% endif %}
+{% if site_settings.phone %}
+            <a href="tel:{{ site_settings.phone }}" class="top-bar-item">
+                <i class="fas fa-phone"></i>
+                <span>{{ site_settings.phone }}</span>
+            </a>
+{% endif %}
+{% if site_settings.whatsapp %}
+            <span class="top-bar-divider">|</span>
+            <a href="https://wa.me/{{ site_settings.whatsapp }}" class="top-bar-item" target="_blank">
+                <i class="fab fa-whatsapp"></i>
+                <span>WhatsApp</span>
+            </a>
+{% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+    <div class="container">
+        <div class="navbar-content">
+            <a href="/" class="logo">
+                <img src="{% static 'images/logos/Visit_Vienna2-Photoroom.png' %}" alt="Transfer Vienna" class="logo-img">
+            </a>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#services" class="nav-link">{% if language == 'ru' %}Услуги{% else %}Services{% endif %}</a></li>
+                <li><a href="#routes" class="nav-link">{% if language == 'ru' %}Маршруты{% else %}Routes{% endif %}</a></li>
+                <li><a href="#why-us" class="nav-link">{% if language == 'ru' %}Почему мы{% else %}Why Us{% endif %}</a></li>
+                <li><a href="#reviews" class="nav-link">{% if language == 'ru' %}Отзывы{% else %}Reviews{% endif %}</a></li>
+                <li><a href="#faq" class="nav-link">FAQ</a></li>
+                <li><a href="#contact" class="nav-link">{% if language == 'ru' %}Контакты{% else %}Contact{% endif %}</a></li>
+            </ul>
+            
+            <div class="navbar-right">
+                <div class="lang-switcher">
+                    <a href="/set-lang/ru/" class="lang-btn {% if language == 'ru' %}active{% endif %}">RU</a>
+                    <span class="lang-divider">|</span>
+                    <a href="/set-lang/en/" class="lang-btn {% if language == 'en' %}active{% endif %}">EN</a>
+                </div>
+                <a href="#booking" class="btn btn-primary">
+                    {% if language == 'ru' %}Забронировать{% else %}Book Now{% endif %}
+                </a>
+                <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu-header">
+        <span class="logo-text">TRANS<span class="logo-accent">FER</span></span>
+        <button class="mobile-menu-close" id="mobileMenuClose" aria-label="Close menu">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+    <ul class="mobile-nav-menu">
+        <li><a href="#services" class="mobile-nav-link">{% if language == 'ru' %}Услуги{% else %}Services{% endif %}</a></li>
+        <li><a href="#routes" class="mobile-nav-link">{% if language == 'ru' %}Маршруты{% else %}Routes{% endif %}</a></li>
+        <li><a href="#why-us" class="mobile-nav-link">{% if language == 'ru' %}Почему мы{% else %}Why Us{% endif %}</a></li>
+        <li><a href="#reviews" class="mobile-nav-link">{% if language == 'ru' %}Отзывы{% else %}Reviews{% endif %}</a></li>
+        <li><a href="#faq" class="mobile-nav-link">FAQ</a></li>
+        <li><a href="#contact" class="mobile-nav-link">{% if language == 'ru' %}Контакты{% else %}Contact{% endif %}</a></li>
+    </ul>
+    <div class="mobile-lang-switcher">
+        <a href="/set-lang/ru/" class="lang-btn {% if language == 'ru' %}active{% endif %}">RU</a>
+        <a href="/set-lang/en/" class="lang-btn {% if language == 'en' %}active{% endif %}">EN</a>
+    </div>
+    <a href="#booking" class="btn btn-primary btn-full">
+        {% if language == 'ru' %}Забронировать{% else %}Book Now{% endif %}
+    </a>
+</div>
+
+<!-- HERO SLIDER -->
+<section class="hero" id="hero">
+    <div class="hero-slides">
+        {% if slides and slides.exists %}
+            {% for slide in slides %}
+            <div class="hero-slide{% if forloop.first %} active{% endif %}"{% if slide.image %} style="background-image: url('{{ slide.image.url }}');"{% endif %}>
+                <div class="hero-overlay"></div>
+                <div class="container">
+                    <div class="hero-content">
+                        <h1 class="hero-title">
+                            {% if language == 'ru' %}{{ slide.title_ru|safe }}{% else %}{{ slide.title_en|safe }}{% endif %}
+                        </h1>
+                        <p class="hero-subtitle">
+                            {% if language == 'ru' %}{{ slide.subtitle_ru }}{% else %}{{ slide.subtitle_en }}{% endif %}
+                        </p>
+                        {% if slide.button_text_ru or slide.button_text_en %}
+                        <div class="hero-buttons">
+                            <a href="{{ slide.button_link|default:'#booking' }}" class="btn btn-primary btn-lg">
+                                {% if language == 'ru' %}{{ slide.button_text_ru|default:'Забронировать' }}{% else %}{{ slide.button_text_en|default:'Book Now' }}{% endif %}
+                            </a>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="hero-slide active">
+                <div class="hero-overlay"></div>
+                <div class="container">
+                    <div class="hero-content">
+                        <h1 class="hero-title">
+                            {% if language == 'ru' %}Премиум <span class="text-accent">трансферы</span> в Вене{% else %}Premium <span class="text-accent">Transfers</span> in Vienna{% endif %}
+                        </h1>
+                        <p class="hero-subtitle">
+                            {% if language == 'ru' %}Комфортные поездки на Mercedes Vito. Профессиональные водители. Работаем круглосуточно.{% else %}Comfortable rides in Mercedes Vito. Professional drivers. Available 24/7.{% endif %}
+                        </p>
+                        <div class="hero-buttons">
+                            <a href="#booking" class="btn btn-primary btn-lg">
+                                {% if language == 'ru' %}Забронировать сейчас{% else %}Book Now{% endif %}
+                            </a>
+                            <a href="#services" class="btn btn-secondary btn-lg">
+                                {% if language == 'ru' %}Подробнее{% else %}Learn More{% endif %}
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+    {% if statistics %}
+    <div class="container">
+        <div class="hero-stats">
+        {% for stat in statistics %}
+            <div class="stat-item" data-animate>
+                <span class="stat-value">{{ stat.value }}</span>
+                <span class="stat-label">{% if language == 'ru' %}{{ stat.label_ru }}{% else %}{{ stat.label_en }}{% endif %}</span>
+            </div>
+        {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</section>
+
+<script>
+// Simple hero slider autoplay
+;(function(){
+    const slides = document.querySelectorAll('.hero-slide');
+    if (!slides || slides.length < 2) return;
+    let idx = 0;
+    setInterval(() => {
+        slides[idx].classList.remove('active');
+        idx = (idx + 1) % slides.length;
+        slides[idx].classList.add('active');
+    }, 6000);
+})();
+</script>
+
+<!-- SERVICES SECTION -->
+<!-- CAR DETAIL SECTION -->
+{% if car %}
+<section class="section" id="car">
+    <div class="container">
+        <div class="car-detail" style="display:grid;grid-template-columns:repeat(2,1fr);gap:32px;align-items:center;">
+            <div class="car-info">
+                <h3 class="section-label">{% if language == 'ru' %}АВТОМОБИЛЬ{% else %}VEHICLE{% endif %}</h3>
+                <h2 class="section-title">{% if language == 'ru' %}{{ car.title_ru }}{% else %}{{ car.title_en }}{% endif %}</h2>
+                <p class="car-description">{% if language == 'ru' %}{{ car.description_ru }}{% else %}{{ car.description_en }}{% endif %}</p>
+                    <div class="car-features" style="display:flex;gap:16px;flex-wrap:wrap;margin-top:18px">
+                    <div class="feature-item"> <i class="fas fa-user"></i> {{ car.passengers }} {% if language == 'ru' %}пассажиров{% else %}passengers{% endif %}</div>
+                    <div class="feature-item"> <i class="fas fa-suitcase"></i> {{ car.baggage }} {% if language == 'ru' %}багажа{% else %}luggage{% endif %}</div>
+                    <div class="feature-item"> <i class="fas fa-snowflake"></i> {% if car.air_conditioning %}{% if language == 'ru' %}Кондиционер{% else %}Air conditioning{% endif %}{% else %}{% if language == 'ru' %}Без кондиционера{% else %}No A/C{% endif %}{% endif %}</div>
+                </div>
+            </div>
+            <div class="car-media">
+                {% if car.photo %}
+                <img src="{{ car.photo.url }}" alt="{{ car.title_ru }}" style="width:100%;border-radius:16px;object-fit:cover;max-height:420px;">
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+<section class="section" id="services">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-label">{% if language == 'ru' %}УСЛУГИ{% else %}SERVICES{% endif %}</span>
+            <h2 class="section-title">{% if language == 'ru' %}Что мы предлагаем{% else %}What We Offer{% endif %}</h2>
+        </div>
+        
+        <div class="services-grid">
+{% for service in services %}
+            <div class="service-card" data-animate>
+                <div class="service-icon">
+                    <i class="{{ service.icon }}"></i>
+                </div>
+                <h3 class="service-title">
+                    {% if language == 'ru' %}{{ service.title_ru }}{% else %}{{ service.title_en }}{% endif %}
+                </h3>
+                <p class="service-description">
+                    {% if language == 'ru' %}{{ service.description_ru }}{% else %}{{ service.description_en }}{% endif %}
+                </p>
+                <div class="service-arrow">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </div>
+{% empty %}
+            <div class="service-card" data-animate>
+                <div class="service-icon"><i class="fas fa-plane"></i></div>
+                <h3 class="service-title">{% if language == 'ru' %}Трансфер из аэропорта{% else %}Airport Transfer{% endif %}</h3>
+                <p class="service-description">{% if language == 'ru' %}Встретим вас в аэропорту и доставим в любую точку города{% else %}Meet you at the airport and take you anywhere{% endif %}</p>
+                <div class="service-arrow"><i class="fas fa-arrow-right"></i></div>
+            </div>
+            <div class="service-card" data-animate>
+                <div class="service-icon"><i class="fas fa-city"></i></div>
+                <h3 class="service-title">{% if language == 'ru' %}Городской трансфер{% else %}City Transfer{% endif %}</h3>
+                <p class="service-description">{% if language == 'ru' %}Быстрые и комфортные поездки по Вене{% else %}Fast and comfortable rides around Vienna{% endif %}</p>
+                <div class="service-arrow"><i class="fas fa-arrow-right"></i></div>
+            </div>
+            <div class="service-card" data-animate>
+                <div class="service-icon"><i class="fas fa-clock"></i></div>
+                <h3 class="service-title">{% if language == 'ru' %}Почасовая аренда{% else %}Hourly Rental{% endif %}</h3>
+                <p class="service-description">{% if language == 'ru' %}Арендуйте автомобиль с водителем на нужное время{% else %}Rent a car with driver for the time you need{% endif %}</p>
+                <div class="service-arrow"><i class="fas fa-arrow-right"></i></div>
+            </div>
+            <div class="service-card" data-animate>
+                <div class="service-icon"><i class="fas fa-briefcase"></i></div>
+                <h3 class="service-title">{% if language == 'ru' %}Бизнес-трансфер{% else %}Business Transfer{% endif %}</h3>
+                <p class="service-description">{% if language == 'ru' %}Премиум сервис для деловых поездок{% else %}Premium service for business trips{% endif %}</p>
+                <div class="service-arrow"><i class="fas fa-arrow-right"></i></div>
+            </div>
+{% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- WHY US SECTION -->
+<section class="section section-dark" id="why-us">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-label">{% if language == 'ru' %}ПОЧЕМУ МЫ{% else %}WHY US{% endif %}</span>
+            <h2 class="section-title">{% if language == 'ru' %}Почему выбирают нас{% else %}Why Choose Us{% endif %}</h2>
+        </div>
+        
+        <div class="features-grid">
+{% for feature in features %}
+            <div class="feature-card" data-animate>
+                <div class="feature-icon"><i class="{{ feature.icon }}"></i></div>
+                <h3 class="feature-title">{% if language == 'ru' %}{{ feature.title_ru }}{% else %}{{ feature.title_en }}{% endif %}</h3>
+                <p class="feature-description">{% if language == 'ru' %}{{ feature.description_ru }}{% else %}{{ feature.description_en }}{% endif %}</p>
+            </div>
+{% empty %}
+            <div class="feature-card" data-animate>
+                <div class="feature-icon"><i class="fas fa-user-tie"></i></div>
+                <h3 class="feature-title">{% if language == 'ru' %}Профессиональные водители{% else %}Professional Drivers{% endif %}</h3>
+                <p class="feature-description">{% if language == 'ru' %}Опытные и вежливые водители{% else %}Experienced and polite drivers{% endif %}</p>
+            </div>
+            <div class="feature-card" data-animate>
+                <div class="feature-icon"><i class="fas fa-car"></i></div>
+                <h3 class="feature-title">{% if language == 'ru' %}Современный автопарк{% else %}Modern Fleet{% endif %}</h3>
+                <p class="feature-description">{% if language == 'ru' %}Mercedes Vito для вашего комфорта{% else %}Mercedes Vito for your comfort{% endif %}</p>
+            </div>
+            <div class="feature-card" data-animate>
+                <div class="feature-icon"><i class="fas fa-clock"></i></div>
+                <h3 class="feature-title">{% if language == 'ru' %}Работаем 24/7{% else %}Available 24/7{% endif %}</h3>
+                <p class="feature-description">{% if language == 'ru' %}Круглосуточная поддержка{% else %}Round-the-clock support{% endif %}</p>
+            </div>
+            <div class="feature-card" data-animate>
+                <div class="feature-icon"><i class="fas fa-tag"></i></div>
+                <h3 class="feature-title">{% if language == 'ru' %}Фиксированные цены{% else %}Fixed Prices{% endif %}</h3>
+                <p class="feature-description">{% if language == 'ru' %}Без скрытых платежей{% else %}No hidden fees{% endif %}</p>
+            </div>
+{% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- BOOKING SECTION -->
+<section class="section" id="booking">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-label">{% if language == 'ru' %}БРОНИРОВАНИЕ{% else %}BOOKING{% endif %}</span>
+            <h2 class="section-title">{% if language == 'ru' %}Забронировать трансфер{% else %}Book a Transfer{% endif %}</h2>
+        </div>
+        
+        <div class="booking-form-container">
+            <form class="booking-form" id="bookingForm" novalidate>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="from">{% if language == 'ru' %}Откуда{% else %}From{% endif %}</label>
+                        <input type="text" id="from" name="from" placeholder="{% if language == 'ru' %}Аэропорт, Отель, Адрес...{% else %}Airport, Hotel, Address...{% endif %}" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="to">{% if language == 'ru' %}Куда{% else %}To{% endif %}</label>
+                        <input type="text" id="to" name="to" placeholder="{% if language == 'ru' %}Пункт назначения...{% else %}Destination...{% endif %}" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="date">{% if language == 'ru' %}Дата{% else %}Date{% endif %}</label>
+                        <input type="date" id="date" name="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="time">{% if language == 'ru' %}Время{% else %}Time{% endif %}</label>
+                        <input type="time" id="time" name="time" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="passengers">{% if language == 'ru' %}Пассажиры{% else %}Passengers{% endif %}</label>
+                        <select id="passengers" name="passengers">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8+</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="type">{% if language == 'ru' %}Тип поездки{% else %}Trip Type{% endif %}</label>
+                        <select id="type" name="type">
+                            <option value="one_way">{% if language == 'ru' %}В одну сторону{% else %}One Way{% endif %}</option>
+                            <option value="round_trip">{% if language == 'ru' %}Туда и обратно{% else %}Round Trip{% endif %}</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full btn-lg">
+                    <i class="fas fa-paper-plane"></i>
+                    {% if language == 'ru' %}Забронировать{% else %}Book Now{% endif %}
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- ROUTES SECTION -->
+<section class="section" id="routes">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-label">{% if language == 'ru' %}МАРШРУТЫ{% else %}ROUTES{% endif %}</span>
+            <h2 class="section-title">{% if language == 'ru' %}Наши маршруты{% else %}Our Routes{% endif %}</h2>
+        </div>
+        
+        <div class="routes-grid">
+{% for route in routes %}
+            <div class="route-card" data-animate>
+                {% if route.image %}
+                <div class="route-image">
+                    <img src="{{ route.image.url }}" alt="{% if language == 'ru' %}{{ route.title_ru }}{% else %}{{ route.title_en }}{% endif %}">
+                </div>
+                {% endif %}
+                <div class="route-content">
+                    <h3 class="route-title">
+                        {% if language == 'ru' %}{{ route.title_ru }}{% else %}{{ route.title_en }}{% endif %}
+                    </h3>
+                    <p class="route-description">
+                        {% if language == 'ru' %}{{ route.description_ru }}{% else %}{{ route.description_en }}{% endif %}
+                    </p>
+                    <div class="route-footer">
+                        <span class="route-price">{{ route.price }}</span>
+                        <a href="{% if route.link %}{{ route.link }}{% else %}#booking{% endif %}" class="btn btn-secondary btn-sm">
+                            {% if language == 'ru' %}Подробнее{% else %}Learn More{% endif %}
+                        </a>
+                    </div>
+                </div>
+            </div>
+{% empty %}
+            <div class="route-card" data-animate>
+                <div class="route-image">
+                    <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); height: 200px; display: flex; align-items: center; justify-content: center; color: white; font-size: 48px;">
+                        <i class="fas fa-plane-departure"></i>
+                    </div>
+                </div>
+                <div class="route-content">
+                    <h3 class="route-title">{% if language == 'ru' %}Аэропорт - Центр{% else %}Airport - City Center{% endif %}</h3>
+                    <p class="route-description">{% if language == 'ru' %}Комфортный трансфер из венского аэропорта до центра города. Встреча с табличкой.{% else %}Comfortable transfer from Vienna airport to the city center. Meeting with a sign.{% endif %}</p>
+                    <div class="route-footer">
+                        <span class="route-price">€25</span>
+                        <a href="#booking" class="btn btn-secondary btn-sm">{% if language == 'ru' %}Подробнее{% else %}Learn More{% endif %}</a>
+                    </div>
+                </div>
+            </div>
+            <div class="route-card" data-animate>
+                <div class="route-image">
+                    <div style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); height: 200px; display: flex; align-items: center; justify-content: center; color: white; font-size: 48px;">
+                        <i class="fas fa-castle"></i>
+                    </div>
+                </div>
+                <div class="route-content">
+                    <h3 class="route-title">{% if language == 'ru' %}Дворец Шёнбрунн{% else %}Schönbrunn Palace{% endif %}</h3>
+                    <p class="route-description">{% if language == 'ru' %}Экскурсионная поездка к красивому Дворцу Шёнбрунн с ожиданием.{% else %}Sightseeing trip to the beautiful Schönbrunn Palace with waiting time.{% endif %}</p>
+                    <div class="route-footer">
+                        <span class="route-price">€35</span>
+                        <a href="#booking" class="btn btn-secondary btn-sm">{% if language == 'ru' %}Подробнее{% else %}Learn More{% endif %}</a>
+                    </div>
+                </div>
+            </div>
+{% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- TESTIMONIALS SECTION -->
+<section class="section section-dark" id="reviews">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-label">{% if language == 'ru' %}ОТЗЫВЫ{% else %}REVIEWS{% endif %}</span>
+            <h2 class="section-title">{% if language == 'ru' %}Что говорят наши клиенты{% else %}What Our Clients Say{% endif %}</h2>
+        </div>
+        
+        <div class="testimonials-slider">
+{% for testimonial in testimonials %}
+            <div class="testimonial-card">
+                <div class="testimonial-stars">
+{% for i in "xxxxx"|make_list %}{% if forloop.counter <= testimonial.rating %}<i class="fas fa-star"></i>{% else %}<i class="far fa-star"></i>{% endif %}{% endfor %}
+                </div>
+                <p class="testimonial-text">
+                    "{% if language == 'ru' %}{{ testimonial.text_ru }}{% else %}{{ testimonial.text_en }}{% endif %}"
+                </p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">
+                        {{ testimonial.name|slice:":1" }}
+                    </div>
+                    <span class="testimonial-name">{{ testimonial.name }}</span>
+                </div>
+            </div>
+{% empty %}
+            <div class="testimonial-card">
+                <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="testimonial-text">"{% if language == 'ru' %}Отличный сервис! Водитель встретил нас в аэропорту вовремя, машина была чистой и комфортной. Рекомендую!{% else %}Excellent service! The driver met us at the airport on time, the car was clean and comfortable. I recommend!{% endif %}"</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">A</div>
+                    <span class="testimonial-name">Anna K.</span>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="testimonial-text">"{% if language == 'ru' %}Пользовались услугами несколько раз, всегда довольны. Профессионально и без задержек.{% else %}Used the service several times, always satisfied. Professional and without delays.{% endif %}"</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">M</div>
+                    <span class="testimonial-name">Michael S.</span>
+                </div>
+            </div>
+{% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- FAQ SECTION -->
+<section class="section" id="faq">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-label">FAQ</span>
+            <h2 class="section-title">{% if language == 'ru' %}Часто задаваемые вопросы{% else %}Frequently Asked Questions{% endif %}</h2>
+        </div>
+        
+        <div class="faq-accordion">
+{% for faq in faqs %}
+            <div class="faq-item" data-animate>
+                <button class="faq-question">
+                    <span>{% if language == 'ru' %}{{ faq.question_ru }}{% else %}{{ faq.question_en }}{% endif %}</span>
+                    <i class="fas fa-chevron-down faq-icon"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>{% if language == 'ru' %}{{ faq.answer_ru }}{% else %}{{ faq.answer_en }}{% endif %}</p>
+                </div>
+            </div>
+{% empty %}
+            <div class="faq-item" data-animate>
+                <button class="faq-question">
+                    <span>{% if language == 'ru' %}Как забронировать трансфер?{% else %}How to book a transfer?{% endif %}</span>
+                    <i class="fas fa-chevron-down faq-icon"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>{% if language == 'ru' %}Заполните форму на сайте или позвоните нам по телефону.{% else %}Fill out the form on the website or call us.{% endif %}</p>
+                </div>
+            </div>
+            <div class="faq-item" data-animate>
+                <button class="faq-question">
+                    <span>{% if language == 'ru' %}Можно ли отменить бронирование?{% else %}Can I cancel my booking?{% endif %}</span>
+                    <i class="fas fa-chevron-down faq-icon"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>{% if language == 'ru' %}Да, бесплатно за 24 часа до поездки.{% else %}Yes, free of charge up to 24 hours before the trip.{% endif %}</p>
+                </div>
+            </div>
+            <div class="faq-item" data-animate>
+                <button class="faq-question">
+                    <span>{% if language == 'ru' %}Как оплатить?{% else %}How to pay?{% endif %}</span>
+                    <i class="fas fa-chevron-down faq-icon"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>{% if language == 'ru' %}Наличными водителю или картой.{% else %}Cash to the driver or by card.{% endif %}</p>
+                </div>
+            </div>
+{% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="section section-dark" id="contact">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-label">{% if language == 'ru' %}КОНТАКТЫ{% else %}CONTACT{% endif %}</span>
+            <h2 class="section-title">{% if language == 'ru' %}Свяжитесь с нами{% else %}Contact Us{% endif %}</h2>
+        </div>
+        
+        <div class="contact-grid">
+{% if site_settings.phone %}
+            <div class="contact-card" data-animate>
+                <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                <h3 class="contact-title">{% if language == 'ru' %}Телефон{% else %}Phone{% endif %}</h3>
+                <p class="contact-value"><a href="tel:{{ site_settings.phone }}">{{ site_settings.phone }}</a></p>
+            </div>
+{% endif %}
+{% if site_settings.whatsapp %}
+            <div class="contact-card" data-animate>
+                <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+                <h3 class="contact-title">WhatsApp</h3>
+                <p class="contact-value"><a href="https://wa.me/{{ site_settings.whatsapp }}" target="_blank">{{ site_settings.whatsapp }}</a></p>
+            </div>
+{% endif %}
+{% if site_settings.email %}
+            <div class="contact-card" data-animate>
+                <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                <h3 class="contact-title">Email</h3>
+                <p class="contact-value"><a href="mailto:{{ site_settings.email }}">{{ site_settings.email }}</a></p>
+            </div>
+{% endif %}
+{% if site_settings.address %}
+            <div class="contact-card" data-animate>
+                <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                <h3 class="contact-title">{% if language == 'ru' %}Адрес{% else %}Address{% endif %}</h3>
+                <p class="contact-value">{{ site_settings.address }}</p>
+            </div>
+{% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <a href="/" class="footer-logo">
+                    <img src="{% static 'images/logos/Visit_Vienna2-Photoroom.png' %}" alt="Transfer Vienna" class="logo-img logo-img-footer">
+                </a>
+                <p class="footer-desc">{% if language == 'ru' %}Премиум трансферы в Вене. Комфорт, надежность, профессионализм.{% else %}Premium transfers in Vienna. Comfort, reliability, professionalism.{% endif %}</p>
+                <div class="footer-social">
+{% if site_settings.facebook %}
+                    <a href="{{ site_settings.facebook }}" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+{% endif %}
+{% if site_settings.instagram %}
+                    <a href="{{ site_settings.instagram }}" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+{% endif %}
+{% if site_settings.whatsapp %}
+                    <a href="https://wa.me/{{ site_settings.whatsapp }}" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+{% endif %}
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4 class="footer-title">{% if language == 'ru' %}Услуги{% else %}Services{% endif %}</h4>
+                <ul class="footer-links">
+                    <li><a href="#services">{% if language == 'ru' %}Трансфер из аэропорта{% else %}Airport Transfer{% endif %}</a></li>
+                    <li><a href="#services">{% if language == 'ru' %}Городской трансфер{% else %}City Transfer{% endif %}</a></li>
+                    <li><a href="#services">{% if language == 'ru' %}Почасовая аренда{% else %}Hourly Rental{% endif %}</a></li>
+                    <li><a href="#services">{% if language == 'ru' %}Бизнес-трансфер{% else %}Business Transfer{% endif %}</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 class="footer-title">{% if language == 'ru' %}Информация{% else %}Information{% endif %}</h4>
+                <ul class="footer-links">
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#reviews">{% if language == 'ru' %}Отзывы{% else %}Reviews{% endif %}</a></li>
+                    <li><a href="#contact">{% if language == 'ru' %}Контакты{% else %}Contact{% endif %}</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 class="footer-title">{% if language == 'ru' %}Контакты{% else %}Contact{% endif %}</h4>
+                <ul class="footer-contact">
+{% if site_settings.phone %}
+                    <li><i class="fas fa-phone"></i> <a href="tel:{{ site_settings.phone }}">{{ site_settings.phone }}</a></li>
+{% endif %}
+{% if site_settings.email %}
+                    <li><i class="fas fa-envelope"></i> <a href="mailto:{{ site_settings.email }}">{{ site_settings.email }}</a></li>
+{% endif %}
+{% if site_settings.whatsapp %}
+                    <li><i class="fab fa-whatsapp"></i> <a href="https://wa.me/{{ site_settings.whatsapp }}" target="_blank">WhatsApp</a></li>
+{% endif %}
+{% if site_settings.address %}
+                    <li><i class="fas fa-map-marker-alt"></i> {{ site_settings.address }}</li>
+{% endif %}
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; {% now "Y" %} Transfer Vienna. {% if language == 'ru' %}Все права защищены.{% else %}All rights reserved.{% endif %}</p>
+        </div>
+    </div>
+</footer>
+
+<!-- Success Modal -->
+<div class="modal" id="successModal">
+    <div class="modal-content">
+        <div class="modal-icon"><i class="fas fa-check-circle"></i></div>
+        <h3>{% if language == 'ru' %}Заявка отправлена!{% else %}Request Sent!{% endif %}</h3>
+        <p>{% if language == 'ru' %}Мы свяжемся с вами в ближайшее время.{% else %}We will contact you shortly.{% endif %}</p>
+        <button class="btn btn-primary" onclick="closeModal()">{% if language == 'ru' %}Закрыть{% else %}Close{% endif %}</button>
+    </div>
+</div>
+
+{% endblock %}

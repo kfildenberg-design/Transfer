@@ -1,0 +1,42 @@
+{% load static i18n %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{{ title }} | {{ site_title|default:_('Admin') }}{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/admin.css' %}">
+    {% block extrahead %}{% endblock %}
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="admin-body {% block bodyclass %}{% endblock %}">
+    <div class="admin-shell">
+        <header class="admin-topbar">
+            <a href="{% url 'admin:index' %}" class="admin-brand-link">
+                <img src="{% static 'images/logos/Visit_Vienna2-Photoroom.png' %}" alt="Transfer Vienna" class="admin-brand-logo">
+                <div class="admin-brand-copy">
+                    <span class="admin-brand-title">{{ site_title|default:_('Transfer Vienna Admin') }}</span>
+                    <span class="admin-brand-subtitle">{{ site_header|default:_('Панель управления сайтом') }}</span>
+                </div>
+            </a>
+            {% block nav-global %}{% endblock %}
+            {% block userlinks %}{% endblock %}
+        </header>
+
+        <main class="admin-content">
+            {% block content %}{% endblock %}
+        </main>
+
+        <footer class="admin-footer">
+            {% block footer %}
+                <p>Transfer Vienna © {% now "Y" %} — Premium admin panel</p>
+            {% endblock %}
+        </footer>
+    </div>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

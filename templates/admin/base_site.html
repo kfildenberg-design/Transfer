@@ -1,0 +1,20 @@
+{% extends "admin/base.html" %}
+{% load i18n %}
+
+{% block title %}{{ site_title|default:_('Transfer Vienna Admin') }}{% endblock %}
+
+{% block branding %}
+    <a href="{% url 'admin:index' %}" class="admin-site-branding">
+        <img src="{% static 'images/logos/Visit_Vienna2-Photoroom.png' %}" alt="Transfer Vienna" class="admin-site-branding-logo">
+        <div class="admin-site-branding-text">
+            <span class="admin-site-title">{{ site_title|default:_('Transfer Vienna Admin') }}</span>
+            <span class="admin-site-tagline">{{ site_header|default:_('Premium transfer management') }}</span>
+        </div>
+    </a>
+{% endblock %}
+
+{% block footer %}
+    <div class="admin-site-footer">
+        <p>Transfer Vienna — Премиум трансферы в Вене</p>
+    </div>
+{% endblock %}
