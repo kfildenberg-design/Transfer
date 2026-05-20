@@ -1,0 +1,269 @@
+/* Premium Design Enhancements */
+/* Advanced hover effects and animations */
+
+/* Gradient text animation */
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Button shine effect */
+@keyframes shine {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+/* Sophisticated card reveal */
+@keyframes cardReveal {
+    from {
+        opacity: 0;
+        transform: perspective(800px) rotateY(20deg) translateZ(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: perspective(800px) rotateY(0deg) translateZ(0px);
+    }
+}
+
+/* Floating animation for elements */
+@keyframes floatingSoft {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+/* Premium service cards enhanced */
+.service-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.service-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+    animation: shine 3s infinite;
+}
+
+.service-card:hover::after {
+    animation: shine 0.6s ease-out;
+}
+
+/* Icon bounce effect */
+.service-icon, .feature-icon {
+    animation: floatingSoft 3s ease-in-out infinite;
+}
+
+.service-card:hover .service-icon {
+    animation: none;
+    transform: scale(1.1) translateY(-4px);
+    transition: all 0.3s ease;
+}
+
+/* Text gradient for headings */
+.section-title {
+    background: linear-gradient(135deg, #FFFFFF 0%, #BDBDBD 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Premium form styling with focus effects */
+.form-group input:focus,
+.form-group select:focus {
+    box-shadow: 
+        0 0 0 3px rgba(214,0,0,0.1),
+        inset 0 0 0 1px rgba(214,0,0,0.2);
+}
+
+/* Underline animation on buttons */
+.btn::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: rgba(255,255,255,0.3);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.3s ease;
+}
+
+.btn:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+/* Premium scroll indicator */
+.scroll-indicator {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30px;
+    height: 50px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+.scroll-indicator::before {
+    content: '';
+    width: 3px;
+    height: 8px;
+    background: rgba(255,255,255,0.5);
+    border-radius: 2px;
+    animation: scroll 1.5s infinite;
+}
+
+@keyframes scroll {
+    0%, 20% {
+        transform: translateY(-8px);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(8px);
+        opacity: 0;
+    }
+}
+
+/* Testimonial card flip effect */
+.testimonial-card {
+    perspective: 1000px;
+}
+
+.testimonial-card:hover {
+    transform: translateY(-4px) rotateX(2deg);
+}
+
+/* Route card image overlay effects */
+.route-image::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 30% 30%, rgba(214,0,0,0.2), transparent 40%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.route-card:hover .route-image::after {
+    opacity: 1;
+}
+
+/* Premium contact cards with icon animation */
+.contact-card .contact-icon {
+    animation: floatingSoft 4s ease-in-out infinite;
+}
+
+.contact-card:hover .contact-icon {
+    animation: none;
+    transform: scale(1.15) rotateY(10deg);
+}
+
+/* FAQ smooth transitions */
+.faq-item {
+    perspective: 1000px;
+}
+
+.faq-answer {
+    perspective: 1000px;
+}
+
+.faq-item.active .faq-answer {
+    animation: slideDown 0.4s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: perspective(400px) rotateX(-10deg);
+    }
+    to {
+        opacity: 1;
+        transform: perspective(400px) rotateX(0deg);
+    }
+}
+
+/* Premium navbar active indicator */
+.nav-link.active::after {
+    width: 100%;
+}
+
+/* Mobile responsiveness for premium effects */
+@media (max-width: 768px) {
+    .service-card::after,
+    .btn::after {
+        display: none;
+    }
+    
+    .service-card:hover {
+        transform: translateY(-8px);
+    }
+}
+
+/* Loading skeleton animation */
+@keyframes skeleton-loading {
+    0% {
+        background-position: -1000px 0;
+    }
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+/* Hero section parallax fix for mobile */
+@media (max-width: 768px) {
+    .hero::before,
+    .hero::after {
+        animation: none;
+    }
+}
+
+/* Premium badge for featured services */
+.badge-featured {
+    position: absolute;
+    top: -8px;
+    right: 12px;
+    background: linear-gradient(135deg, var(--color-primary), #E63D3D);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    box-shadow: 0 4px 16px rgba(214,0,0,0.25);
+}
+
+/* Premium divider */
+.divider-premium {
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--color-primary), transparent);
+    margin: 40px 0;
+}
+
+/* Blur backdrop for modals */
+.modal {
+    backdrop-filter: blur(8px);
+}
+
+/* Premium checkbox and radio styling */
+input[type="checkbox"],
+input[type="radio"] {
+    accent-color: var(--color-primary);
+}

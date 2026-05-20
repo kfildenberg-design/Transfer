@@ -1,471 +1,400 @@
 :root {
-    /* Цветовая палитра */
     --admin-bg: #070708;
     --admin-surface: #121318;
     --admin-surface-2: #1f2127;
-    --admin-surface-3: rgba(255, 255, 255, 0.04);
     --admin-border: rgba(255, 255, 255, 0.12);
-    --admin-border-hover: rgba(239, 68, 68, 0.25);
+    --admin-border-hover: rgba(239, 68, 68, 0.3);
     --admin-text: #f8f8fa;
     --admin-muted: #9d9fa6;
     --admin-accent: #ef4444;
     --admin-accent-hover: #f87171;
     --admin-accent-soft: rgba(239, 68, 68, 0.18);
-    --admin-success: #22c55e;
+    --admin-success: #10b981;
     --admin-warning: #f59e0b;
-    --admin-shadow: 0 32px 110px rgba(0, 0, 0, 0.55);
-    --admin-shadow-sm: 0 10px 30px rgba(0, 0, 0, 0.25);
-    
-    /* Анимации */
-    --transition-fast: 0.16s cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-normal: 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+    --admin-error: #ef4444;
+    --admin-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+    --admin-shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.2);
+    --transition-fast: 0.15s ease-in-out;
+    --transition-normal: 0.3s ease-in-out;
 }
 
-/* Глобальные настройки */
 * {
     box-sizing: border-box;
     scrollbar-width: thin;
     scrollbar-color: var(--admin-surface-2) var(--admin-bg);
 }
 
-html {
-    scroll-behavior: smooth;
-}
-
-/* Кастомный скроллбар для Webkit */
-::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-track { background: var(--admin-bg); }
-::-webkit-scrollbar-thumb { background: var(--admin-surface-2); border-radius: 6px; border: 2px solid var(--admin-bg); }
-::-webkit-scrollbar-thumb:hover { background: var(--admin-muted); }
-
-/* Выделение текста */
 ::selection {
     background: var(--admin-accent-soft);
     color: var(--admin-text);
 }
 
-body.admin-body {
+body {
     margin: 0;
     min-height: 100vh;
-    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
     color: var(--admin-text);
-    background: 
-        radial-gradient(circle at top left, rgba(239, 68, 68, 0.12), transparent 25%),
-        radial-gradient(circle at bottom right, rgba(255, 255, 255, 0.03), transparent 25%),
-        var(--admin-bg);
+    background: var(--admin-bg);
+    background-image: 
+        radial-gradient(circle at top left, rgba(239, 68, 68, 0.08), transparent 40%),
+        radial-gradient(circle at bottom right, rgba(255, 255, 255, 0.02), transparent 40%);
     background-attachment: fixed;
     -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
     line-height: 1.5;
 }
 
-/* Каркас */
-.admin-shell {
-    width: min(1200px, calc(100% - 48px));
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--admin-bg); }
+::-webkit-scrollbar-thumb { background: var(--admin-surface-2); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--admin-muted); }
+
+#container {
     margin: 0 auto;
-    padding: 32px 0 64px;
-    position: relative;
-}
-
-/* Верхняя панель */
-.admin-topbar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 22px 32px;
-    background: linear-gradient(180deg, rgba(20, 22, 26, 0.95), rgba(20, 22, 26, 0.78));
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 24px;
-    box-shadow: var(--admin-shadow);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    z-index: 100;
-    position: sticky;
-    top: 24px;
-}
-
-.admin-brand-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 16px;
-    text-decoration: none;
-    color: inherit;
-    transition: transform var(--transition-fast);
-}
-
-.admin-brand-link:hover {
-    transform: scale(1.02);
-}
-
-.admin-brand-logo,
-.admin-site-branding-logo {
-    width: 48px;
-    height: 48px;
-    border-radius: 14px;
-    object-fit: contain;
-    background: rgba(255, 255, 255, 0.03);
-    padding: 8px;
-    border: 1px solid var(--admin-border);
-    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.2);
-}
-
-.admin-brand-copy,
-.admin-site-branding-text {
+    padding: 20px;
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 20px;
 }
 
-.admin-brand-title,
-.admin-site-title {
-    font-size: 1.15rem;
+#header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 20px;
+    background: rgba(20, 22, 26, 0.85);
+    border: 1px solid var(--admin-border);
+    border-radius: 14px;
+    box-shadow: var(--admin-shadow);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    position: sticky;
+    top: 12px;
+    z-index: 100;
+}
+
+#branding h1 {
+    margin: 0;
+    font-size: 1.1rem;
     font-weight: 700;
-    letter-spacing: -0.01em;
+    color: var(--admin-text);
 }
 
-.admin-brand-subtitle,
-.admin-site-tagline {
+#branding h1 a {
+    color: var(--admin-text);
+}
+
+#user-tools {
     font-size: 0.85rem;
     color: var(--admin-muted);
+}
+
+#user-tools a {
+    color: var(--admin-accent);
+    font-weight: 500;
+    margin-left: 12px;
+}
+
+div.breadcrumbs {
+    background: var(--admin-surface);
+    padding: 12px 20px;
+    border-radius: 12px;
+    border: 1px solid var(--admin-border);
+    font-size: 0.85rem;
+    color: var(--admin-muted);
+}
+
+div.breadcrumbs a {
+    color: var(--admin-text);
     font-weight: 500;
 }
 
-/* Основной контент */
-.admin-content {
-    margin-top: 32px;
+a {
+    color: var(--admin-accent);
+    text-decoration: none;
+    transition: color var(--transition-fast);
 }
 
-#content h1, #content h2, #content h3, #content h4, #content h5 {
+a:hover {
+    color: var(--admin-accent-hover);
+}
+
+h1, h2, h3, h4 {
     color: var(--admin-text);
-    margin-bottom: 1.5rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
+    margin-top: 0;
+    font-weight: 600;
 }
 
-#content h1 { font-size: 2rem; }
-
-/* Модули и карточки */
-#content .module,
-#content .app-module,
-#content .changeform,
-#content .fieldset,
-#content .inline-group {
-    background: linear-gradient(180deg, var(--admin-surface), #101215);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 24px;
-    box-shadow: var(--admin-shadow-sm);
-    padding: 30px;
-    margin-bottom: 28px;
-    transition: border-color var(--transition-normal), transform var(--transition-fast);
-}
-
-#content .module:hover,
-#content .fieldset:hover,
-#content .inline-group:hover {
-    border-color: rgba(239, 68, 68, 0.3);
-    transform: translateY(-1px);
-}
-
-.module caption,
-#content .module caption {
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--admin-muted);
-    margin-bottom: 22px;
-    font-weight: 700;
-    text-align: left;
-}
-
-#content .module > h2,
-#content .changeform > h2,
-#content .module h2,
-#content .module h3 {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    padding-bottom: 14px;
-    margin-bottom: 22px;
-}
-
-/* Формы */
-#content .form-row {
-    padding: 0 0 24px 0;
-    border-bottom: 1px solid rgba(255,255,255,0.03);
+#content h1 {
+    font-size: 1.75rem;
     margin-bottom: 24px;
 }
 
-#content .form-row:last-child {
-    border-bottom: none;
-    margin-bottom: 0;
-    padding-bottom: 0;
+.module,
+.inline-group,
+fieldset {
+    background: var(--admin-surface);
+    border: 1px solid var(--admin-border);
+    border-radius: 16px;
+    box-shadow: var(--admin-shadow-sm);
+    margin-bottom: 24px;
+    overflow: hidden;
 }
 
-#content .form-row label,
-#content label {
-    display: inline-block;
+.module caption,
+fieldset h2 {
+    background: var(--admin-surface-2);
+    padding: 14px 20px;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--admin-muted);
+    font-weight: 700;
+    text-align: left;
+    border-bottom: 1px solid var(--admin-border);
+    margin: 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table th, table td {
+    padding: 14px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    font-size: 0.95rem;
+    text-align: left;
+}
+
+table thead th {
+    background: rgba(239, 68, 68, 0.05);
+    color: var(--admin-muted);
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+}
+
+table tbody tr {
+    transition: background-color var(--transition-fast);
+}
+
+table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.form-row {
+    padding: 16px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.form-row:last-child {
+    border-bottom: none;
+}
+
+.form-row > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    width: 100%;
+}
+
+.aligned label {
+    flex: 0 0 200px;
+    max-width: 200px;
     color: var(--admin-muted);
     font-weight: 500;
     font-size: 0.95rem;
-    margin-bottom: 8px;
+    padding-right: 16px;
+    word-wrap: break-word;
 }
 
-#content .form-row label.required::after {
+.required label::after {
     content: '*';
     color: var(--admin-accent);
     margin-left: 4px;
 }
 
-/* Поля ввода */
-#content select,
-#content input[type="text"],
-#content input[type="email"],
-#content input[type="number"],
-#content input[type="url"],
-#content input[type="password"],
-#content input[type="search"],
-#content textarea,
-#content .vLargeTextField,
-#content .vTextField,
-#content .vURLField {
+input[type="text"],
+input[type="email"],
+input[type="number"],
+input[type="url"],
+input[type="password"],
+input[type="search"],
+select,
+textarea,
+.vTextField,
+.vLargeTextField {
+    flex: 1 1 0%;
+    min-width: 250px;
+    max-width: 100%;
     width: 100%;
     border: 1px solid var(--admin-border);
-    border-radius: 12px;
-    background: rgba(0, 0, 0, 0.2);
-    padding: 0.85rem 1rem;
+    border-radius: 10px;
+    background: var(--admin-bg);
+    padding: 10px 14px;
     color: var(--admin-text);
     font-family: inherit;
     font-size: 0.95rem;
-    transition: all var(--transition-normal);
+    transition: all var(--transition-fast);
+    box-sizing: border-box;
 }
 
-#content input::placeholder,
-#content textarea::placeholder {
-    color: #4a4d55;
+textarea {
+    min-height: 120px;
+    resize: vertical;
 }
 
-#content input:focus,
-#content textarea:focus,
-#content select:focus {
+input:focus, select:focus, textarea:focus {
     outline: none;
     border-color: var(--admin-accent);
-    background: rgba(0, 0, 0, 0.4);
-    box-shadow: 0 0 0 4px var(--admin-accent-soft);
+    background: var(--admin-surface);
+    box-shadow: 0 0 0 3px var(--admin-accent-soft);
 }
 
-/* Чекбоксы и радио-кнопки (Красивые) */
-#content input[type="checkbox"],
-#content input[type="radio"] {
+.help {
+    font-size: 0.85rem;
+    color: #6b7280;
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    padding-left: 200px;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
     appearance: none;
     width: 20px;
     height: 20px;
     border: 1px solid var(--admin-border);
-    background: rgba(0,0,0,0.2);
+    background: var(--admin-bg);
     border-radius: 6px;
     display: inline-grid;
     place-content: center;
     cursor: pointer;
     transition: all var(--transition-fast);
-    transform: translateY(4px);
-    margin-right: 8px;
 }
 
-#content input[type="radio"] {
+input[type="radio"] {
     border-radius: 50%;
 }
 
-#content input[type="checkbox"]::before,
-#content input[type="radio"]::before {
+input[type="checkbox"]::before,
+input[type="radio"]::before {
     content: "";
     width: 10px;
     height: 10px;
     transform: scale(0);
     transition: transform var(--transition-fast);
-    background-color: white;
+    background-color: var(--admin-text);
 }
 
-#content input[type="checkbox"]::before {
-    transform-origin: bottom left;
+input[type="checkbox"]::before {
     clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
 }
 
-#content input[type="radio"]::before {
-    border-radius: 50%;
-}
+input[type="radio"]::before { border-radius: 50%; }
 
-#content input[type="checkbox"]:checked,
-#content input[type="radio"]:checked {
+input[type="checkbox"]:checked,
+input[type="radio"]:checked {
     background-color: var(--admin-accent);
     border-color: var(--admin-accent);
 }
 
-#content input[type="checkbox"]:checked::before,
-#content input[type="radio"]:checked::before {
+input[type="checkbox"]:checked::before,
+input[type="radio"]:checked::before {
     transform: scale(1);
 }
 
-/* Кнопки */
-#content .button,
-#content .submit-row input,
-#content .object-tools a,
-.button {
+.submit-row {
+    background: var(--admin-surface);
+    border: 1px solid var(--admin-border);
+    border-radius: 16px;
+    padding: 16px 24px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.button,
+input[type="submit"],
+input[type="button"],
+.submit-row a.deletelink {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    border-radius: 14px;
-    padding: 0.9rem 1.6rem;
-    font-weight: 700;
+    border-radius: 10px;
+    padding: 10px 20px;
+    font-weight: 600;
     font-size: 0.95rem;
     cursor: pointer;
     transition: all var(--transition-fast);
     border: none;
     text-decoration: none;
+    height: 42px;
 }
 
-/* Главная кнопка (Save) */
-#content .submit-row .default,
-#content .button.default {
-    background: linear-gradient(135deg, var(--admin-accent), #c53030);
-    color: #fff;
-    box-shadow: 0 8px 24px rgba(239, 68, 68, 0.32);
-}
-
-#content .submit-row .default:hover,
-#content .button.default:hover {
-    background: linear-gradient(135deg, var(--admin-accent-hover), #ef4444);
-    transform: translateY(-2px);
-    box-shadow: 0 10px 26px rgba(239, 68, 68, 0.45);
-}
-
-/* Второстепенные кнопки */
-#content .button,
-#content .object-tools a {
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    color: var(--admin-text);
-}
-
-#content .button:hover,
-#content .object-tools a:hover {
-    background: rgba(239, 68, 68, 0.12);
-    border-color: rgba(239, 68, 68, 0.22);
-    transform: translateY(-2px);
-}
-
-#content .submit-row .default:active,
-#content .button:active {
-    transform: translateY(0);
-}
-
-/* Удаление (Красная кнопка) */
-#content .deletelink {
-    color: var(--admin-accent);
-    background: transparent;
-    border: 1px solid var(--admin-accent-soft);
-}
-#content .deletelink:hover {
+.default, input[type="submit"].default {
     background: var(--admin-accent);
-    color: white;
+    color: #fff;
 }
 
-/* Таблицы */
-#content table {
-    width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
-    margin: 1rem 0;
+.default:hover, input[type="submit"].default:hover {
+    background: var(--admin-accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px var(--admin-accent-soft);
 }
 
-#content table th,
-#content table td {
-    padding: 14px 20px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    font-size: 0.95rem;
-}
-
-#content table th {
-    background: rgba(239, 68, 68, 0.08);
-    color: var(--admin-muted);
-    font-weight: 700;
-    text-align: left;
-    text-transform: uppercase;
-    font-size: 0.8rem;
-    letter-spacing: 0.08em;
-}
-
-#content table td {
+.button, input[type="submit"] {
+    background: var(--admin-surface-2);
+    border: 1px solid var(--admin-border);
     color: var(--admin-text);
 }
 
-#content table tbody tr {
-    transition: background-color var(--transition-fast), transform var(--transition-fast);
+.button:hover, input[type="submit"]:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: var(--admin-muted);
 }
 
-#content table tbody tr:hover {
-    background: rgba(239, 68, 68, 0.06);
-    transform: translateY(-1px);
-
-/* Скругление шапки таблицы */
-#content table thead tr th:first-child { border-top-left-radius: 12px; }
-#content table thead tr th:last-child { border-top-right-radius: 12px; }
-
-#content table tbody tr {
-    transition: background-color var(--transition-fast);
+.submit-row a.deletelink {
+    background: transparent;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    color: var(--admin-error);
+    margin-right: auto;
 }
 
-#content table tbody tr:hover {
-    background: rgba(255, 255, 255, 0.02);
+.submit-row a.deletelink:hover {
+    background: var(--admin-error);
+    color: #fff;
 }
 
-/* Django Уведомления и ошибки */
-.messagelist {
+ul.messagelist {
     padding: 0;
     margin: 0 0 24px 0;
     list-style: none;
 }
-
-.messagelist li {
-    padding: 16px 22px;
-    border-radius: 16px;
-    margin-bottom: 12px;
-    font-weight: 600;
-    background: rgba(255, 255, 255, 0.03);
-    border-left: 5px solid var(--admin-muted);
+.admin-site-branding-logo{
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    margin-right: 12px;
 }
-
-.messagelist li.success { border-left-color: var(--admin-success); background: rgba(34, 197, 94, 0.12); }
-.messagelist li.warning { border-left-color: var(--admin-warning); background: rgba(245, 158, 11, 0.12); }
-.messagelist li.error { border-left-color: var(--admin-accent); background: rgba(239, 68, 68, 0.14); }
-
-.errornote {
-    background: rgba(239, 68, 68, 0.14);
-    border: 1px solid rgba(239, 68, 68, 0.25);
-    color: #fecaca;
-    padding: 18px 22px;
-    border-radius: 14px;
-    margin-bottom: 24px;
-    font-weight: 500;
-}
-
-.help, .help-tooltip {
-    font-size: 0.85rem;
-    color: #8e99a8;
-    margin-top: 8px;
-    display: block;
-}
-
-.messagelist li {
+ul.messagelist li {
     padding: 16px 20px;
     border-radius: 12px;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
     font-weight: 500;
     background: var(--admin-surface-2);
     border-left: 4px solid var(--admin-muted);
 }
 
-.messagelist li.success { border-left-color: #10b981; background: rgba(16, 185, 129, 0.1); }
-.messagelist li.warning { border-left-color: #f59e0b; background: rgba(245, 158, 11, 0.1); }
-.messagelist li.error { border-left-color: var(--admin-accent); background: var(--admin-accent-soft); }
+ul.messagelist li.success { border-left-color: var(--admin-success); background: rgba(16, 185, 129, 0.1); }
+ul.messagelist li.warning { border-left-color: var(--admin-warning); background: rgba(245, 158, 11, 0.1); }
+ul.messagelist li.error { border-left-color: var(--admin-error); background: var(--admin-accent-soft); }
 
 .errornote {
     background: var(--admin-accent-soft);
@@ -477,53 +406,52 @@ body.admin-body {
     font-weight: 500;
 }
 
-.help, .help-tooltip {
-    font-size: 0.85rem;
-    color: #6b7280;
-    margin-top: 6px;
-    display: block;
-}
-
-/* Ссылки (Хлебные крошки и др.) */
-a {
-    color: var(--admin-accent);
-    text-decoration: none;
-    transition: color var(--transition-fast);
-}
-
-a:hover {
-    color: var(--admin-accent-hover);
-}
-
-/* Футер */
-.admin-footer {
-    margin-top: 40px;
-    padding: 24px;
-    text-align: center;
-    font-size: 0.9rem;
-    color: #4a4d55;
-    border-top: 1px solid var(--admin-border);
-}
-
-/* Адаптивность */
 @media (max-width: 900px) {
-    .admin-shell {
-        width: calc(100% - 32px);
-        padding: 16px 0;
-    }
-    .admin-topbar {
-        position: relative;
-        top: 0;
+    #container { padding: 12px; }
+    
+    #header {
         flex-direction: column;
         align-items: flex-start;
-        border-radius: 16px;
+        gap: 8px;
+        position: relative;
+        top: 0;
     }
-    #content .module {
-        padding: 20px;
+    
+    .form-row > div {
+        flex-direction: column;
+        align-items: stretch;
     }
-    #content table {
+    
+    .aligned label {
+        flex: none;
+        width: 100%;
+        max-width: 100%;
+        padding-right: 0;
+        margin-bottom: 8px;
+    }
+    
+    input[type="text"], input[type="password"], select, textarea, .vTextField {
+        min-width: 100%;
+    }
+    
+    .help {
+        padding-left: 0;
+    }
+    
+    .submit-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .submit-row a.deletelink {
+        margin-right: 0;
+        text-align: center;
+    }
+    
+    #changelist table, .inline-group {
         display: block;
         overflow-x: auto;
         white-space: nowrap;
+        max-width: 100%;
     }
 }

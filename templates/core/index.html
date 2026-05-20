@@ -36,10 +36,16 @@
 <nav class="navbar" id="navbar">
     <div class="container">
         <div class="navbar-content">
-            <a href="/" class="logo">
-                <img src="{% static 'images/logos/Visit_Vienna2-Photoroom.png' %}" alt="Transfer Vienna" class="logo-img">
-            </a>
-            
+            <div class="navbar-brand">
+                <a href="/" class="logo" aria-label="Vienna Transfer">
+                    <img src="{% static 'images/logos/Visit_Vienna2-Photoroom.png' %}" alt="Transfer Vienna" class="logo-img">
+                    <div class="logo-meta">
+                        <span class="logo-text">VIENNA <span class="logo-accent">TRANSFER</span></span>
+                        <span class="navbar-tagline">Премиум трансфер из/в аэропорт</span>
+                    </div>
+                </a>
+            </div>
+
             <ul class="nav-menu" id="navMenu">
                 <li><a href="#services" class="nav-link">{% if language == 'ru' %}Услуги{% else %}Services{% endif %}</a></li>
                 <li><a href="#why-us" class="nav-link">{% if language == 'ru' %}Почему мы{% else %}Why Us{% endif %}</a></li>
@@ -47,8 +53,8 @@
                 <li><a href="#faq" class="nav-link">FAQ</a></li>
                 <li><a href="#contact" class="nav-link">{% if language == 'ru' %}Контакты{% else %}Contact{% endif %}</a></li>
             </ul>
-            
-            <div class="navbar-right">
+
+            <div class="navbar-actions">
                 <div class="lang-switcher">
                     <a href="/set-lang/ru/" class="lang-btn {% if language =='ru' %}active{% endif %}">RU</a>
                     <span class="lang-divider">|</span>
@@ -57,7 +63,7 @@
                 <a href="#booking" class="btn btn-primary">
                     {% if language == 'ru' %}Забронировать{% else %}Book Now{% endif %}
                 </a>
-                <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
+                <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu" aria-expanded="false">
                     <i class="fas fa-bars"></i>
                 </button>
             </div>
@@ -68,8 +74,14 @@
 <!-- Mobile Menu -->
 <div class="mobile-menu" id="mobileMenu">
     <div class="mobile-menu-header">
-        <span class="logo-text">TRANS<span class="logo-accent">FER</span></span>
-        <button class="mobile-menu-close" id="mobileMenuClose" aria-label="Close menu">
+        <div class="mobile-brand">
+            <img src="{% static 'images/logos/Visit_Vienna2-Photoroom.png' %}" alt="Transfer Vienna" class="logo-img">
+            <div class="logo-meta mobile-logo-meta">
+                <span class="logo-text">VIENNA <span class="logo-accent">TRANSFER</span></span>
+                <span class="navbar-tagline">Премиум трансфер</span>
+            </div>
+        </div>
+        <button type="button" class="mobile-menu-close" id="mobileMenuClose" aria-label="Close menu">
             <i class="fas fa-times"></i>
         </button>
     </div>

@@ -1,6 +1,7 @@
 from django.shortcuts import render, redirect
 from django.conf import settings
 from django.http import HttpResponseRedirect, JsonResponse
+from django.core.cache import cache
 from django.core.mail import send_mail
 from .models import (
     HeroSection, HeroSlider, Service, Feature, Statistic, 
@@ -15,7 +16,11 @@ def get_current_language(request):
 
 def home(request):
     language = get_current_language(request)
-    
+    cache_key = f'home_page_{language}'
+    cached_response = cache.get(cache_key)
+    if cached_response is not None:
+        return cached_response
+
     slides = HeroSlider.objects.filter(is_active=True).order_by('order')
     services = Service.objects.filter(is_active=True).order_by('order')
     features = Feature.objects.filter(is_active=True).order_by('order')
@@ -43,12 +48,16 @@ def home(request):
         'site_settings': site_settings,
     }
     
-    return render(request, 'core/index.html', context)
+    response = render(request, 'core/index.html', context)
+    cache.set(cache_key, response, 300)
+    return response
 
 
 def set_language(request, lang):
     if lang in ['ru', 'en']:
         request.session['language'] = lang
+        cache.delete('home_page_ru')
+        cache.delete('home_page_en')
         response = HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'))
         response.set_cookie('django_language', lang)
         return response

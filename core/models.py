@@ -199,6 +199,11 @@ class Car(models.Model):
     title_ru = models.CharField(max_length=200, verbose_name=_('Модель (RU)'), default='Mercedes Vito')
     title_en = models.CharField(max_length=200, verbose_name=_('Модель (EN)'), default='Mercedes Vito')
     photo = models.ImageField(upload_to='cars/', blank=True, verbose_name=_('Фото автомобиля'))
+    embed_url = models.URLField(
+        blank=True,
+        verbose_name=_('Ссылка на Sketchfab'),
+        help_text=_('URL для iframe embed, например https://sketchfab.com/models/.../embed')
+    )
     baggage = models.CharField(max_length=100, blank=True, verbose_name=_('Багаж'))
     passengers = models.CharField(max_length=100, blank=True, verbose_name=_('Пассажиры'))
     air_conditioning = models.BooleanField(default=True, verbose_name=_('Кондиционер'))

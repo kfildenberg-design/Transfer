@@ -1,8 +1,9 @@
 document.addEventListener("DOMContentLoaded", function() {
-    // Navbar scroll effect
+    
+    // Navbar scroll effect with enhanced styling
     const navbar = document.getElementById("navbar");
     window.addEventListener("scroll", function() {
-        if (window.scrollY > 50) {
+        if (window.scrollY > 80) {
             navbar.classList.add("scrolled");
         } else {
             navbar.classList.remove("scrolled");
@@ -14,22 +15,47 @@ document.addEventListener("DOMContentLoaded", function() {
     const mobileMenu = document.getElementById("mobileMenu");
     const mobileMenuClose = document.getElementById("mobileMenuClose");
     
-    if (mobileMenuToggle && mobileMenu) {
+    if (mobileMenuToggle && mobileMenu && mobileMenuClose) {
+        mobileMenuToggle.setAttribute("aria-expanded", "false");
         mobileMenuToggle.addEventListener("click", function() {
             mobileMenu.classList.add("active");
             document.body.style.overflow = "hidden";
+            mobileMenuToggle.style.opacity = "0.5";
+            mobileMenuToggle.setAttribute("aria-expanded", "true");
         });
         
         mobileMenuClose.addEventListener("click", function() {
             mobileMenu.classList.remove("active");
             document.body.style.overflow = "";
+            mobileMenuToggle.style.opacity = "1";
+            mobileMenuToggle.setAttribute("aria-expanded", "false");
         });
         
         document.querySelectorAll(".mobile-nav-link").forEach(function(link) {
             link.addEventListener("click", function() {
                 mobileMenu.classList.remove("active");
                 document.body.style.overflow = "";
+                mobileMenuToggle.style.opacity = "1";
+                mobileMenuToggle.setAttribute("aria-expanded", "false");
             });
+        });
+        
+        mobileMenu.addEventListener("click", function(e) {
+            if (e.target === this) {
+                this.classList.remove("active");
+                document.body.style.overflow = "";
+                mobileMenuToggle.style.opacity = "1";
+                mobileMenuToggle.setAttribute("aria-expanded", "false");
+            }
+        });
+
+        document.addEventListener("keydown", function(e) {
+            if (e.key === "Escape" && mobileMenu.classList.contains("active")) {
+                mobileMenu.classList.remove("active");
+                document.body.style.overflow = "";
+                mobileMenuToggle.style.opacity = "1";
+                mobileMenuToggle.setAttribute("aria-expanded", "false");
+            }
         });
     }
     
@@ -42,16 +68,16 @@ document.addEventListener("DOMContentLoaded", function() {
             e.preventDefault();
             const target = document.querySelector(href);
             if (target) {
-                const topBarHeight = 36;
-                const navbarHeight = 72;
-                const offset= topBarHeight + navbarHeight + 20;
+                const topBarHeight = 40;
+                const navbarHeight = 80;
+                const offset = topBarHeight + navbarHeight + 20;
                 const top = target.offsetTop - offset;
                 window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
             }
         });
     });
     
-    // FAQ Accordion - only one open at a time
+    // FAQ Accordion - smooth expansion
     document.querySelectorAll(".faq-question").forEach(function(button) {
         button.addEventListener("click", function() {
             const item = this.closest(".faq-item");
@@ -67,7 +93,7 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     });
     
-    // Booking form with validation
+    // Booking form with validation and premium UX
     const bookingForm = document.getElementById("bookingForm");
     if (bookingForm) {
         bookingForm.addEventListener("submit", function(e) {
@@ -83,10 +109,12 @@ document.addEventListener("DOMContentLoaded", function() {
             
             [from, to, date, time].forEach(function(field) {
                 if (field && !field.value.trim()) {
-                    field.style.borderColor = "#C62828";
+                    field.classList.add("error");
+                    field.parentElement.classList.add("has-error");
                     isValid = false;
                 } else if (field) {
-                    field.style.borderColor = "";
+                    field.classList.remove("error");
+                    field.parentElement.classList.remove("has-error");
                 }
             });
             
@@ -94,6 +122,11 @@ document.addEventListener("DOMContentLoaded", function() {
                 const modal = document.getElementById("successModal");
                 if (modal) {
                     modal.classList.add("active");
+                    // Add animation class
+                    setTimeout(() => {
+                        const content = modal.querySelector(".modal-content");
+                        if (content) content.style.animation = "slideInUp 0.5s ease forwards";
+                    }, 50);
                 }
                 this.reset();
             }
@@ -102,7 +135,13 @@ document.addEventListener("DOMContentLoaded", function() {
         // Remove error styling on input
         bookingForm.querySelectorAll("input, select").forEach(function(field) {
             field.addEventListener("input", function() {
-                this.style.borderColor = "";
+                this.classList.remove("error");
+                this.parentElement.classList.remove("has-error");
+            });
+            
+            field.addEventListener("change", function() {
+                this.classList.remove("error");
+                this.parentElement.classList.remove("has-error");
             });
         });
     }
@@ -122,27 +161,90 @@ document.addEventListener("DOMContentLoaded", function() {
         }
     });
     
-    // Scroll animations using Intersection Observer
+    // Scroll animations using Intersection Observer with stagger effect
     const animateElements = document.querySelectorAll("[data-animate]");
-    const observer = new IntersectionObserver(function(entries) {
-        entries.forEach(function(entry) {
-            if (entry.isIntersecting) {
-                entry.target.classList.add("animated");
-                observer.unobserve(entry.target);
+
+    if (animateElements.length) {
+        if ("IntersectionObserver" in window) {
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        const delay = parseInt(entry.target.dataset.delay) || 0;
+                        setTimeout(function() {
+                            entry.target.classList.add("animated");
+                        }, delay);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { 
+                threshold: 0.08,
+                rootMargin: "0px 0px -80px 0px"
+            });
+
+            animateElements.forEach(function(el, index) {
+                el.setAttribute("data-delay", index * 50);
+                observer.observe(el);
+            });
+        } else {
+            animateElements.forEach(function(el) {
+                el.classList.add("animated");
+            });
+        }
+    }
+    
+    // Add stagger animation for grid items (CSS fallback)
+    document.querySelectorAll(
+        ".services-grid .service-card, " +
+        ".features-grid .feature-card, " +
+        ".routes-grid .route-card, " +
+        ".contact-grid .contact-card"
+    ).forEach(function(el, index) {
+        el.style.animationDelay = (index * 0.08) + "s";
+    });
+    
+    // Parallax effect for hero section
+    const hero = document.querySelector(".hero");
+    if (hero) {
+        window.addEventListener("scroll", function() {
+            const scrollY = window.scrollY;
+            // Subtle parallax effect
+            hero.style.backgroundPosition = `center ${scrollY * 0.5}px`;
+        });
+    }
+    
+    // Add slide in animation styles dynamically
+    const style = document.createElement("style");
+    style.textContent = `
+        @keyframes slideInUp {
+            from { 
+                opacity: 0; 
+                transform: translateY(30px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+    `;
+    document.head.appendChild(style);
+    
+    // Set minimum date to today for date input
+    const dateInput = document.getElementById("date");
+    if (dateInput) {
+        const today = new Date().toISOString().split("T")[0];
+        dateInput.setAttribute("min", today);
+    }
+    
+    // Add focus effect to form elements
+    document.querySelectorAll(".form-group input, .form-group select").forEach(function(field) {
+        field.addEventListener("focus", function() {
+            this.parentElement.style.opacity = "1";
+        });
+        
+        field.addEventListener("blur", function() {
+            if (!this.value) {
+                this.parentElement.style.opacity = "0.8";
             }
         });
-    }, { 
-        threshold: 0.1,
-        rootMargin: "0px 0px -50px 0px"
-    });
-    
-    animateElements.forEach(function(el, index) {
-        el.style.animationDelay = (index * 0.1) + "s";
-        observer.observe(el);
-    });
-    
-    // Add stagger animation for grid items
-    document.querySelectorAll(".services-grid .service-card, .features-grid .feature-card").forEach(function(el, index) {
-        el.style.transitionDelay = (index * 0.1) + "s";
     });
 });

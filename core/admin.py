@@ -17,8 +17,16 @@ except Exception:
     CKEditorWidget = None
 
 
+class BaseModelAdmin(admin.ModelAdmin):
+    list_per_page = 25
+    save_on_top = True
+    formfield_overrides = {}
+    if CKEditorWidget:
+        formfield_overrides = {models.TextField: {'widget': CKEditorWidget}}
+
+
 @admin.register(SiteSettings)
-class SiteSettingsAdmin(admin.ModelAdmin):
+class SiteSettingsAdmin(BaseModelAdmin):
     fieldsets = (
         (None, {
             'fields': ('logo', 'phone', 'phone_2', 'email', 'whatsapp', 'telegram', 'address', 'working_hours')
@@ -49,7 +57,7 @@ class SiteSettingsAdmin(admin.ModelAdmin):
 
 
 @admin.register(HeroSlider)
-class HeroSliderAdmin(admin.ModelAdmin):
+class HeroSliderAdmin(BaseModelAdmin):
     ordering = ['order']
     list_display = ['title_ru', 'order', 'is_active']
     list_editable = ['order', 'is_active']
@@ -69,67 +77,54 @@ class HeroSliderAdmin(admin.ModelAdmin):
 
 
 @admin.register(Service)
-class ServiceAdmin(admin.ModelAdmin):
+class ServiceAdmin(BaseModelAdmin):
     list_display = ['title_ru', 'icon', 'order', 'is_active']
     list_editable = ['order', 'is_active']
     search_fields = ['title_ru', 'title_en']
-    formfield_overrides = {}
-    if CKEditorWidget:
-        formfield_overrides = {models.TextField: {'widget': CKEditorWidget}}
 
 
 @admin.register(Feature)
-class FeatureAdmin(admin.ModelAdmin):
+class FeatureAdmin(BaseModelAdmin):
     list_display = ['title_ru', 'icon', 'order', 'is_active']
     list_editable = ['order', 'is_active']
-    formfield_overrides = {}
-    if CKEditorWidget:
-        formfield_overrides = {models.TextField: {'widget': CKEditorWidget}}
 
 
 @admin.register(Statistic)
-class StatisticAdmin(admin.ModelAdmin):
+class StatisticAdmin(BaseModelAdmin):
     list_display = ['value', 'label_ru', 'order']
     list_editable = ['order']
 
 
 @admin.register(FAQ)
-class FAQAdmin(admin.ModelAdmin):
+class FAQAdmin(BaseModelAdmin):
     list_display = ['question_ru', 'order', 'is_active']
     list_editable = ['order', 'is_active']
-    formfield_overrides = {}
-    if CKEditorWidget:
-        formfield_overrides = {models.TextField: {'widget': CKEditorWidget}}
 
 
 @admin.register(Testimonial)
-class TestimonialAdmin(admin.ModelAdmin):
+class TestimonialAdmin(BaseModelAdmin):
     list_display = ['name', 'rating', 'order', 'is_active']
     list_editable = ['order', 'is_active']
-    formfield_overrides = {}
-    if CKEditorWidget:
-        formfield_overrides = {models.TextField: {'widget': CKEditorWidget}}
 
 
 @admin.register(Route)
-class RouteAdmin(admin.ModelAdmin):
+class RouteAdmin(BaseModelAdmin):
     list_display = ['title_ru', 'price', 'order', 'is_active']
     list_editable = ['order', 'is_active']
     search_fields = ['title_ru', 'title_en']
 
 
 @admin.register(Car)
-class CarAdmin(admin.ModelAdmin):
+class CarAdmin(BaseModelAdmin):
     list_display = ['title_ru', 'baggage', 'passengers', 'air_conditioning', 'order', 'is_active']
     list_editable = ['order', 'is_active']
     search_fields = ['title_ru', 'title_en']
-    formfield_overrides = {}
-    if CKEditorWidget:
-        formfield_overrides = {models.TextField: {'widget': CKEditorWidget}}
+    fields = ['title_ru', 'title_en', 'description_ru', 'description_en', 'baggage', 'passengers', 'air_conditioning', 'order', 'is_active']
 
 
 @admin.register(BookingRequest)
-class BookingRequestAdmin(admin.ModelAdmin):
+class BookingRequestAdmin(BaseModelAdmin):
     list_display = ['name', 'phone', 'email', 'route', 'created_at']
     readonly_fields = ['created_at']
     search_fields = ['name', 'phone', 'email', 'route']
+    date_hierarchy = 'created_at'

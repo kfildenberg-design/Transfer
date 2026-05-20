@@ -1,121 +1,136 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}Premium Transfer Vienna - Трансферы в Вене{% endblock %}
+{% block title %}Mercedes Vito Transfer Vienna - Premium Private Transfer Service{% endblock %}
 
 {% block content %}
-<!-- TOP BAR -->
+<!-- TOP BAR - Slim Info Bar -->
 <div class="top-bar">
-    <div class="container">
-        <div class="top-bar-content">
-{% if site_settings.email %}
-            <a href="mailto:{{ site_settings.email }}" class="top-bar-item">
-                <i class="fas fa-envelope"></i>
-                <span>{{ site_settings.email }}</span>
-            </a>
-            <span class="top-bar-divider">|</span>
-{% endif %}
+<div class="container">
+<div class="top-bar-content">
 {% if site_settings.phone %}
-            <a href="tel:{{ site_settings.phone }}" class="top-bar-item">
-                <i class="fas fa-phone"></i>
-                <span>{{ site_settings.phone }}</span>
-            </a>
+<a href="tel:{{ site_settings.phone }}" class="top-bar-item">
+<i class="fas fa-phone"></i>
+<span>{{ site_settings.phone }}</span>
+</a>
+{% endif %}
+{% if site_settings.email %}
+<span class="top-bar-divider">·</span>
+<a href="mailto:{{ site_settings.email }}" class="top-bar-item">
+<i class="fas fa-envelope"></i>
+<span>{{ site_settings.email }}</span>
+</a>
 {% endif %}
 {% if site_settings.whatsapp %}
-            <span class="top-bar-divider">|</span>
-            <a href="https://wa.me/{{ site_settings.whatsapp }}" class="top-bar-item" target="_blank">
-                <i class="fab fa-whatsapp"></i>
-                <span>WhatsApp</span>
-            </a>
+<span class="top-bar-divider">·</span>
+<a href="https://wa.me/{{ site_settings.whatsapp }}" class="top-bar-item" target="_blank">
+<i class="fab fa-whatsapp"></i>
+<span>WhatsApp</span>
+</a>
 {% endif %}
-        </div>
-    </div>
 </div>
-
-<!-- NAVBAR -->
+</div>
+</div>
 <nav class="navbar" id="navbar">
-    <div class="container">
-        <div class="navbar-content">
-            <a href="/" class="logo">
-                <img src="{% static 'images/logos/Visit_Vienna2-Photoroom.png' %}" alt="Transfer Vienna" class="logo-img">
-            </a>
-            
-            <ul class="nav-menu" id="navMenu">
-                <li><a href="#services" class="nav-link">{% if language == 'ru' %}Услуги{% else %}Services{% endif %}</a></li>
-                <li><a href="#routes" class="nav-link">{% if language == 'ru' %}Маршруты{% else %}Routes{% endif %}</a></li>
-                <li><a href="#why-us" class="nav-link">{% if language == 'ru' %}Почему мы{% else %}Why Us{% endif %}</a></li>
-                <li><a href="#reviews" class="nav-link">{% if language == 'ru' %}Отзывы{% else %}Reviews{% endif %}</a></li>
-                <li><a href="#faq" class="nav-link">FAQ</a></li>
-                <li><a href="#contact" class="nav-link">{% if language == 'ru' %}Контакты{% else %}Contact{% endif %}</a></li>
-            </ul>
-            
-            <div class="navbar-right">
-                <div class="lang-switcher">
-                    <a href="/set-lang/ru/" class="lang-btn {% if language == 'ru' %}active{% endif %}">RU</a>
-                    <span class="lang-divider">|</span>
-                    <a href="/set-lang/en/" class="lang-btn {% if language == 'en' %}active{% endif %}">EN</a>
-                </div>
-                <a href="#booking" class="btn btn-primary">
-                    {% if language == 'ru' %}Забронировать{% else %}Book Now{% endif %}
-                </a>
-                <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
-                    <i class="fas fa-bars"></i>
-                </button>
+<div class="container">
+<div class="navbar-content">
+<div class="navbar-brand">
+<a href="/" class="logo" aria-label="Vienna Transfer">
+<img src="{% static 'images/logos/Visit_Vienna2-Photoroom.png' %}" alt="Transfer Vienna" class="logo-img">
+<div class="logo-meta">
+<span class="logo-text">VIENNA <span class="logo-accent">TRANSFER</span></span>
+<span class="navbar-tagline">{% if language == 'ru' %}Премиум трансфер из/в аэропорт{% else %}Premium airport transfer{% endif %}</span>
+</div>
+</a>
+</div>
+<ul class="nav-menu" id="navMenu">
+            <li><a href="#services" class="nav-link">{% if language == 'ru' %}Услуги{% else %}Services{% endif %}</a></li>
+            <li><a href="#why-us" class="nav-link">{% if language == 'ru' %}Преимущества{% else %}Why us{% endif %}</a></li>
+            <li><a href="#routes" class="nav-link">{% if language == 'ru' %}Маршруты{% else %}Routes{% endif %}</a></li>
+            <li><a href="#reviews" class="nav-link">{% if language == 'ru' %}Отзывы{% else %}Reviews{% endif %}</a></li>
+            <li><a href="#contact" class="nav-link">{% if language == 'ru' %}Контакты{% else %}Contacts{% endif %}</a></li>
+        </ul>
+
+        <div class="navbar-actions">
+            <div class="lang-switcher">
+                <a href="/set-lang/ru/" class="lang-btn {% if language == 'ru' %}active{% endif %}">RU</a>
+                <span class="lang-divider">|</span>
+                <a href="/set-lang/en/" class="lang-btn {% if language == 'en' %}active{% endif %}">EN</a>
             </div>
+            {% if site_settings.phone %}
+            <a href="tel:{{ site_settings.phone }}" class="btn header-phone">
+                <i class="fas fa-phone"></i>
+                {{ site_settings.phone }}
+            </a>
+            {% endif %}
+            <a href="#booking" class="btn btn-primary">
+                {% if language == 'ru' %}Забронировать{% else %}Book now{% endif %}
+            </a>
+            <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu" aria-expanded="false">
+                <i class="fas fa-bars"></i>
+            </button>
         </div>
     </div>
-</nav>
-
-<!-- Mobile Menu -->
-<div class="mobile-menu" id="mobileMenu">
-    <div class="mobile-menu-header">
-        <span class="logo-text">TRANS<span class="logo-accent">FER</span></span>
-        <button class="mobile-menu-close" id="mobileMenuClose" aria-label="Close menu">
-            <i class="fas fa-times"></i>
-        </button>
-    </div>
-    <ul class="mobile-nav-menu">
-        <li><a href="#services" class="mobile-nav-link">{% if language == 'ru' %}Услуги{% else %}Services{% endif %}</a></li>
-        <li><a href="#routes" class="mobile-nav-link">{% if language == 'ru' %}Маршруты{% else %}Routes{% endif %}</a></li>
-        <li><a href="#why-us" class="mobile-nav-link">{% if language == 'ru' %}Почему мы{% else %}Why Us{% endif %}</a></li>
-        <li><a href="#reviews" class="mobile-nav-link">{% if language == 'ru' %}Отзывы{% else %}Reviews{% endif %}</a></li>
-        <li><a href="#faq" class="mobile-nav-link">FAQ</a></li>
-        <li><a href="#contact" class="mobile-nav-link">{% if language == 'ru' %}Контакты{% else %}Contact{% endif %}</a></li>
-    </ul>
-    <div class="mobile-lang-switcher">
-        <a href="/set-lang/ru/" class="lang-btn {% if language == 'ru' %}active{% endif %}">RU</a>
-        <a href="/set-lang/en/" class="lang-btn {% if language == 'en' %}active{% endif %}">EN</a>
-    </div>
-    <a href="#booking" class="btn btn-primary btn-full">
-        {% if language == 'ru' %}Забронировать{% else %}Book Now{% endif %}
-    </a>
 </div>
-
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+<div class="mobile-menu-header">
+<div class="mobile-brand">
+<img src="{% static 'images/logos/Visit_Vienna2-Photoroom.png' %}" alt="Mercedes Transfer Vienna" class="logo-img">
+<div class="logo-meta mobile-logo-meta">
+<span class="logo-text">VIENNA <span class="logo-accent">TRANSFER</span></span>
+<span class="navbar-tagline">{% if language == 'ru' %}Премиум трансфер{% else %}Premium transfer{% endif %}</span>
+</div>
+</div>
+<button type="button" class="mobile-menu-close" id="mobileMenuClose" aria-label="Close menu">
+<i class="fas fa-times"></i>
+</button>
+</div>
+<ul class="mobile-nav-menu">
+<li><a href="#services" class="mobile-nav-link">{% if language == 'ru' %}Услуги{% else %}Services{% endif %}</a></li>
+<li><a href="#why-us" class="mobile-nav-link">{% if language == 'ru' %}Преимущества{% else %}Why us{% endif %}</a></li>
+<li><a href="#routes" class="mobile-nav-link">{% if language == 'ru' %}Маршруты{% else %}Routes{% endif %}</a></li>
+<li><a href="#reviews" class="mobile-nav-link">{% if language == 'ru' %}Отзывы{% else %}Reviews{% endif %}</a></li>
+<li><a href="#contact" class="mobile-nav-link">{% if language == 'ru' %}Контакты{% else %}Contacts{% endif %}</a></li>
+</ul>
+<div class="mobile-lang-switcher">
+<a href="/set-lang/ru/" class="lang-btn {% if language == 'ru' %}active{% endif %}">RU</a>
+<a href="/set-lang/en/" class="lang-btn {% if language == 'en' %}active{% endif %}">EN</a>
+</div>
+<a href="#booking" class="btn btn-primary btn-full">
+{% if language == 'ru' %}Забронировать{% else %}Book now{% endif %}
+</a>
+</div>
 <!-- HERO SLIDER -->
 <section class="hero" id="hero">
     <div class="hero-slides">
         {% if slides and slides.exists %}
             {% for slide in slides %}
-            <div class="hero-slide{% if forloop.first %} active{% endif %}"{% if slide.image %} style="background-image: url('{{ slide.image.url }}');"{% endif %}>
-                <div class="hero-overlay"></div>
-                <div class="container">
-                    <div class="hero-content">
-                        <h1 class="hero-title">
-                            {% if language == 'ru' %}{{ slide.title_ru|safe }}{% else %}{{ slide.title_en|safe }}{% endif %}
-                        </h1>
-                        <p class="hero-subtitle">
-                            {% if language == 'ru' %}{{ slide.subtitle_ru }}{% else %}{{ slide.subtitle_en }}{% endif %}
-                        </p>
-                        {% if slide.button_text_ru or slide.button_text_en %}
-                        <div class="hero-buttons">
-                            <a href="{{ slide.button_link|default:'#booking' }}" class="btn btn-primary btn-lg">
-                                {% if language == 'ru' %}{{ slide.button_text_ru|default:'Забронировать' }}{% else %}{{ slide.button_text_en|default:'Book Now' }}{% endif %}
-                            </a>
-                        </div>
-                        {% endif %}
-                    </div>
-                </div>
+<div class="hero-slide{% if forloop.first %} active{% endif %}"{% if slide.image %} style="background-image: url('{{ slide.image.url }}');"{% endif %}>
+    <div class="hero-overlay"></div>
+    <div class="container">
+        <div class="hero-content">
+            <h1 class="hero-title">
+                {% if language == 'ru' %}{{ slide.title_ru|safe }}{% else %}{{ slide.title_en|safe }}{% endif %}
+            </h1>
+            <p class="hero-subtitle">
+                {% if language == 'ru' %}{{ slide.subtitle_ru }}{% else %}{{ slide.subtitle_en }}{% endif %}
+            </p>
+            {% if slide.button_text_ru or slide.button_text_en %}
+            <div class="hero-buttons">
+                <a href="{{ slide.button_link|default:'#booking' }}" class="btn btn-primary btn-lg">
+                    <i class="fas fa-arrow-right"></i>
+                    {% if language == 'ru' %}{{ slide.button_text_ru|default:'Забронировать' }}{% else %}{{ slide.button_text_en|default:'Book Now' }}{% endif %}
+                </a>
+                <a href="#services" class="btn btn-secondary btn-lg">
+                    <i class="fas fa-info-circle"></i>
+                    {% if language == 'ru' %}Подробнее{% else %}Learn More{% endif %}
+                </a>
             </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
             {% endfor %}
         {% else %}
             <div class="hero-slide active">
@@ -123,17 +138,19 @@
                 <div class="container">
                     <div class="hero-content">
                         <h1 class="hero-title">
-                            {% if language == 'ru' %}Премиум <span class="text-accent">трансферы</span> в Вене{% else %}Premium <span class="text-accent">Transfers</span> in Vienna{% endif %}
+                            Премиум трансфер<br><span class="text-accent">Mercedes Vito</span>
                         </h1>
                         <p class="hero-subtitle">
-                            {% if language == 'ru' %}Комфортные поездки на Mercedes Vito. Профессиональные водители. Работаем круглосуточно.{% else %}Comfortable rides in Mercedes Vito. Professional drivers. Available 24/7.{% endif %}
+                            Комфортные и безопасные поездки по Вене. Профессиональные водители, современные автомобили, круглосуточный сервис
                         </p>
                         <div class="hero-buttons">
                             <a href="#booking" class="btn btn-primary btn-lg">
-                                {% if language == 'ru' %}Забронировать сейчас{% else %}Book Now{% endif %}
+                                <i class="fas fa-calendar-check"></i>
+                                Забронировать сейчас
                             </a>
                             <a href="#services" class="btn btn-secondary btn-lg">
-                                {% if language == 'ru' %}Подробнее{% else %}Learn More{% endif %}
+                                <i class="fas fa-arrow-down"></i>
+                                Узнать больше
                             </a>
                         </div>
                     </div>
@@ -141,6 +158,13 @@
             </div>
         {% endif %}
     </div>
+    {% if slides and slides.exists and slides|length > 1 %}
+    <div class="hero-slider-controls" role="tablist" aria-label="Hero slider navigation">
+        {% for slide in slides %}
+            <button class="hero-slider-dot{% if forloop.first %} active{% endif %}" type="button" data-slide="{{ forloop.counter0 }}" aria-label="Перейти к слайду {{ forloop.counter }}"></button>
+        {% endfor %}
+    </div>
+    {% endif %}
     {% if statistics %}
     <div class="container">
         <div class="hero-stats">
@@ -152,48 +176,157 @@
         {% endfor %}
         </div>
     </div>
+    {% else %}
+    <div class="container">
+        <div class="hero-stats">
+            <div class="stat-item" data-animate>
+                <span class="stat-value">500+</span>
+                <span class="stat-label">Довольных клиентов</span>
+            </div>
+            <div class="stat-item" data-animate>
+                <span class="stat-value">24/7</span>
+                <span class="stat-label">Круглосуточный сервис</span>
+            </div>
+            <div class="stat-item" data-animate>
+                <span class="stat-value">10+</span>
+                <span class="stat-label">Лет опыта</span>
+            </div>
+        </div>
+    </div>
     {% endif %}
 </section>
 
 <script>
-// Simple hero slider autoplay
+// Hero slider autoplay with dot navigation
 ;(function(){
     const slides = document.querySelectorAll('.hero-slide');
+    const dots = document.querySelectorAll('.hero-slider-dot');
     if (!slides || slides.length < 2) return;
+
     let idx = 0;
-    setInterval(() => {
+    const changeSlide = (nextIdx) => {
         slides[idx].classList.remove('active');
-        idx = (idx + 1) % slides.length;
+        if (dots[idx]) dots[idx].classList.remove('active');
+        idx = nextIdx;
         slides[idx].classList.add('active');
-    }, 6000);
+        if (dots[idx]) dots[idx].classList.add('active');
+    };
+
+    let timer = setInterval(() => changeSlide((idx + 1) % slides.length), 7000);
+    const resetTimer = () => {
+        clearInterval(timer);
+        timer = setInterval(() => changeSlide((idx + 1) % slides.length), 7000);
+    };
+
+    dots.forEach((dot, dotIdx) => {
+        dot.addEventListener('click', () => {
+            if (idx === dotIdx) return;
+            changeSlide(dotIdx);
+            resetTimer();
+        });
+    });
+
+    const heroSection = document.querySelector('.hero');
+    if (heroSection) {
+        heroSection.addEventListener('mouseenter', () => clearInterval(timer));
+        heroSection.addEventListener('mouseleave', resetTimer);
+    }
 })();
 </script>
 
-<!-- SERVICES SECTION -->
-<!-- CAR DETAIL SECTION -->
-{% if car %}
-<section class="section" id="car">
+<!-- HOW IT WORKS SECTION -->
+<section class="section" id="how-it-works">
     <div class="container">
-        <div class="car-detail" style="display:grid;grid-template-columns:repeat(2,1fr);gap:32px;align-items:center;">
-            <div class="car-info">
-                <h3 class="section-label">{% if language == 'ru' %}АВТОМОБИЛЬ{% else %}VEHICLE{% endif %}</h3>
-                <h2 class="section-title">{% if language == 'ru' %}{{ car.title_ru }}{% else %}{{ car.title_en }}{% endif %}</h2>
-                <p class="car-description">{% if language == 'ru' %}{{ car.description_ru }}{% else %}{{ car.description_en }}{% endif %}</p>
-                    <div class="car-features" style="display:flex;gap:16px;flex-wrap:wrap;margin-top:18px">
-                    <div class="feature-item"> <i class="fas fa-user"></i> {{ car.passengers }} {% if language == 'ru' %}пассажиров{% else %}passengers{% endif %}</div>
-                    <div class="feature-item"> <i class="fas fa-suitcase"></i> {{ car.baggage }} {% if language == 'ru' %}багажа{% else %}luggage{% endif %}</div>
-                    <div class="feature-item"> <i class="fas fa-snowflake"></i> {% if car.air_conditioning %}{% if language == 'ru' %}Кондиционер{% else %}Air conditioning{% endif %}{% else %}{% if language == 'ru' %}Без кондиционера{% else %}No A/C{% endif %}{% endif %}</div>
-                </div>
+        <div class="section-header">
+            <span class="section-label">{% if language == 'ru' %}КАК ЭТО РАБОТАЕТ{% else %}HOW IT WORKS{% endif %}</span>
+            <h2 class="section-title">{% if language == 'ru' %}Просто и удобно{% else %}Simple & Easy{% endif %}</h2>
+        </div>
+        
+        <div class="how-it-works-container">
+            <div class="step-item" data-animate>
+                <div class="step-number">1</div>
+                <h3 class="step-title">{% if language == 'ru' %}Забронируйте{% else %}Book{% endif %}</h3>
+                <p class="step-description">{% if language == 'ru' %}Заполните форму или позвоните нам. Выберите дату, время и маршрут.{% else %}Fill the form or call us. Choose date, time and route.{% endif %}</p>
             </div>
-            <div class="car-media">
-                {% if car.photo %}
-                <img src="{{ car.photo.url }}" alt="{{ car.title_ru }}" style="width:100%;border-radius:16px;object-fit:cover;max-height:420px;">
-                {% endif %}
+            <div class="step-item" data-animate>
+                <div class="step-number">2</div>
+                <h3 class="step-title">{% if language == 'ru' %}Подтверждение{% else %}Confirmation{% endif %}</h3>
+                <p class="step-description">{% if language == 'ru' %}Получите подтверждение по SMS и email. Уточните все детали с нашей командой.{% else %}Receive SMS and email confirmation. Clarify details with our team.{% endif %}</p>
+            </div>
+            <div class="step-item" data-animate>
+                <div class="step-number">3</div>
+                <h3 class="step-title">{% if language == 'ru' %}Поездка{% else %}Ride{% endif %}</h3>
+                <p class="step-description">{% if language == 'ru' %}Водитель встретит вас в нужное время. Наслаждайтесь комфортной поездкой в Mercedes Vito.{% else %}Driver picks you up on time. Enjoy a comfortable ride in Mercedes Vito.{% endif %}</p>
             </div>
         </div>
     </div>
 </section>
-{% endif %}
+
+<!-- SERVICES SECTION -->
+<!-- CAR DETAIL SECTION -->
+<section class="section" id="car">
+    <div class="container">
+        <!-- Я добавил auto-fit для правильного отображения на мобильных телефонах -->
+        <div class="car-detail" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));gap:32px;align-items:center;">
+            
+            <!-- ЛЕВАЯ ЧАСТЬ: Информация об авто -->
+            <div class="car-info">
+                <h3 class="section-label">{% if language == 'ru' %}АВТОМОБИЛЬ{% else %}VEHICLE{% endif %}</h3>
+                <h2 class="section-title">
+                    {% if car %}
+                        {% if language == 'ru' %}{{ car.title_ru }}{% else %}{{ car.title_en }}{% endif %}
+                    {% else %}
+                        Mercedes Benz Vito L2
+                    {% endif %}
+                </h2>
+                <p class="car-description">
+                    {% if car %}
+                        {% if language == 'ru' %}{{ car.description_ru }}{% else %}{{ car.description_en }}{% endif %}
+                    {% else %}
+                        {% if language == 'ru' %}Просторный и комфортабельный минивэн премиум-класса. Идеальный выбор для трансферов, деловых поездок и путешествий с семьей.{% else %}Spacious and comfortable premium minivan. The perfect choice for transfers, business trips, and family travel.{% endif %}
+                    {% endif %}
+                </p>
+                <div class="car-features" style="display:flex;gap:16px;flex-wrap:wrap;margin-top:18px">
+                    <div class="feature-item"><i class="fas fa-user"></i> {% if car %}{{ car.passengers }}{% else %}8{% endif %} {% if language == 'ru' %}пассажиров{% else %}passengers{% endif %}</div>
+                    <div class="feature-item"><i class="fas fa-suitcase"></i> {% if car %}{{ car.baggage }}{% else %}8{% endif %} {% if language == 'ru' %}багажа{% else %}luggage{% endif %}</div>
+                    <div class="feature-item"><i class="fas fa-snowflake"></i> {% if car %}{% if car.air_conditioning %}{% if language == 'ru' %}Кондиционер{% else %}Air conditioning{% endif %}{% else %}{% if language == 'ru' %}Без кондиционера{% else %}No A/C{% endif %}{% endif %}{% else %}{% if language == 'ru' %}Кондиционер{% else %}Air conditioning{% endif %}{% endif %}</div>
+                </div>
+            </div>
+            
+            <!-- ПРАВАЯ ЧАСТЬ: 3D Модель -->
+    <!-- ПРАВАЯ ЧАСТЬ: 3D Модель -->
+            <div class="car-media" style="width: 100%; min-height: 420px;">
+                <div class="model-viewer-wrapper">
+                    <model-viewer
+                        id="carModelViewer"
+                        src="{% static 'mercedes_vito.glb' %}"
+                        alt="Mercedes Benz Vito"
+                        auto-rotate
+                        camera-controls
+                        shadow-intensity="1.2"
+                        exposure="0.75"
+                        environment-image="neutral"
+                        auto-rotate-delay="0"
+                        rotation-per-second="18deg"
+                        interaction-prompt="none"
+                        min-camera-orbit="auto 90deg auto"
+                        max-camera-orbit="auto 90deg auto"
+                        loading="eager"
+                        reveal="auto"
+                    >
+                        <div class="model-viewer-progress" slot="progress-bar">
+                            <div class="model-viewer-bar"></div>
+                        </div>
+                    </model-viewer>
+                </div>
+
+
+
+        </div>
+    </div>
+</section>
+
+
 <section class="section" id="services">
     <div class="container">
         <div class="section-header">
@@ -412,6 +545,7 @@
     </div>
 </section>
 
+
 <!-- TESTIMONIALS SECTION -->
 <section class="section section-dark" id="reviews">
     <div class="container">
@@ -524,6 +658,9 @@
                 <div class="contact-icon"><i class="fas fa-phone"></i></div>
                 <h3 class="contact-title">{% if language == 'ru' %}Телефон{% else %}Phone{% endif %}</h3>
                 <p class="contact-value"><a href="tel:{{ site_settings.phone }}">{{ site_settings.phone }}</a></p>
+                <div class="contact-actions">
+                    <a href="tel:{{ site_settings.phone }}" class="btn btn-primary btn-sm">{% if language == 'ru' %}Позвонить{% else %}Call{% endif %}</a>
+                </div>
             </div>
 {% endif %}
 {% if site_settings.whatsapp %}
@@ -531,6 +668,9 @@
                 <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
                 <h3 class="contact-title">WhatsApp</h3>
                 <p class="contact-value"><a href="https://wa.me/{{ site_settings.whatsapp }}" target="_blank">{{ site_settings.whatsapp }}</a></p>
+                <div class="contact-actions">
+                    <a href="https://wa.me/{{ site_settings.whatsapp }}" target="_blank" class="btn btn-primary btn-sm">{% if language == 'ru' %}Написать{% else %}Message{% endif %}</a>
+                </div>
             </div>
 {% endif %}
 {% if site_settings.email %}
@@ -538,6 +678,9 @@
                 <div class="contact-icon"><i class="fas fa-envelope"></i></div>
                 <h3 class="contact-title">Email</h3>
                 <p class="contact-value"><a href="mailto:{{ site_settings.email }}">{{ site_settings.email }}</a></p>
+                <div class="contact-actions">
+                    <a href="mailto:{{ site_settings.email }}" class="btn btn-secondary btn-sm">{% if language == 'ru' %}Написать{% else %}Email{% endif %}</a>
+                </div>
             </div>
 {% endif %}
 {% if site_settings.address %}
@@ -545,6 +688,9 @@
                 <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
                 <h3 class="contact-title">{% if language == 'ru' %}Адрес{% else %}Address{% endif %}</h3>
                 <p class="contact-value">{{ site_settings.address }}</p>
+                <div class="contact-actions">
+                    <a href="https://www.google.com/maps/search/?api=1&query={{ site_settings.address|urlencode }}" target="_blank" class="btn btn-secondary btn-sm">{% if language == 'ru' %}Как добраться{% else %}Open in Maps{% endif %}</a>
+                </div>
             </div>
 {% endif %}
         </div>

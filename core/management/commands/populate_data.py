@@ -6,7 +6,7 @@ Run with: python manage.py populate_data
 from django.core.management.base import BaseCommand
 from core.models import (
     SiteSettings, HeroSection, Service, Feature, 
-    Statistic, FAQ, Testimonial
+    Statistic, FAQ, Testimonial, Car
 )
 
 
@@ -26,7 +26,7 @@ class Command(BaseCommand):
             settings.address = 'Vienna, Austria'
             settings.working_hours = '24/7'
             settings.save()
-            self.stdout.write(self.style.SUCCESS('Created SiteSettings'))
+            self.stdout.write(self.style.SUCCESS('CСreated SiteSettings'))
         else:
             self.stdout.write('SiteSettings already exists, skipping...')
         
@@ -47,6 +47,28 @@ class Command(BaseCommand):
             self.stdout.write(self.style.SUCCESS('Created HeroSection'))
         else:
             self.stdout.write('HeroSection already exists, skipping...')
+        
+        # Default Car
+        car, created = Car.objects.get_or_create(
+            title_ru='Mercedes Vito',
+            defaults={
+                'title_en': 'Mercedes Vito',
+                'description_ru': 'Mercedes Vito для вашего максимального комфорта',
+                'description_en': 'Mercedes Vito for your maximum comfort',
+                'baggage': '2 suitcases',
+                'passengers': '8',
+                'air_conditioning': True,
+                'embed_url': 'https://sketchfab.com/models/d206a33be51e40f4ac1321d0692de745/embed?ui_theme=dark',
+                'order': 1,
+                'is_active': True,
+            }
+        )
+        if created:
+            self.stdout.write(self.style.SUCCESS('Created default Car'))
+        elif car.embed_url != 'https://sketchfab.com/models/d206a33be51e40f4ac1321d0692de745/embed?ui_theme=dark':
+            car.embed_url = 'https://sketchfab.com/models/d206a33be51e40f4ac1321d0692de745/embed?ui_theme=dark'
+            car.save()
+            self.stdout.write(self.style.SUCCESS('Updated Car embed_url'))
         
         # Services
         services_data = [
