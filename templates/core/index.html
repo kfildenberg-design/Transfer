@@ -41,7 +41,6 @@
                     <img src="{% static 'images/logos/Visit_Vienna2-Photoroom.png' %}" alt="Transfer Vienna" class="logo-img">
                     <div class="logo-meta">
                         <span class="logo-text">VIENNA <span class="logo-accent">TRANSFER</span></span>
-                        <span class="navbar-tagline">Премиум трансфер из/в аэропорт</span>
                     </div>
                 </a>
             </div>
@@ -55,11 +54,14 @@
             </ul>
 
             <div class="navbar-actions">
-                <div class="lang-switcher">
-                    <a href="/set-lang/ru/" class="lang-btn {% if language =='ru' %}active{% endif %}">RU</a>
+                    <div class="lang-switcher">
+                    <a href="/set-lang/ru/" class="lang-btn {% if language == 'ru' %}active{% endif %}">RU</a>
                     <span class="lang-divider">|</span>
                     <a href="/set-lang/en/" class="lang-btn {% if language == 'en' %}active{% endif %}">EN</a>
                 </div>
+                <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle theme">
+                    <span class="theme-toggle-icon"><i class="fas fa-sun"></i></span>
+                </button>
                 <a href="#booking" class="btn btn-primary">
                     {% if language == 'ru' %}Забронировать{% else %}Book Now{% endif %}
                 </a>
@@ -87,7 +89,7 @@
     </div>
     <ul class="mobile-nav-menu">
         <li><a href="#services" class="mobile-nav-link">{% if language == 'ru' %}Услуги{% else %}Services{% endif %}</a></li>
-        <li><a href="#why-us" class="mobile-nav-link">{% if language == 'ru' %}Почему мы{% else %}Why Us{% endif%}</a></li>
+        <li><a href="#why-us" class="mobile-nav-link">{% if language == 'ru' %}Почему мы{% else %}Why Us{% endif %}</a></li>
         <li><a href="#reviews" class="mobile-nav-link">{% if language == 'ru' %}Отзывы{% else %}Reviews{% endif %}</a></li>
         <li><a href="#faq" class="mobile-nav-link">FAQ</a></li>
         <li><a href="#contact" class="mobile-nav-link">{% if language == 'ru' %}Контакты{% else %}Contact{% endif %}</a></li>
@@ -96,6 +98,9 @@
         <a href="/set-lang/ru/" class="lang-btn {% if language == 'ru' %}active{% endif %}">RU</a>
         <a href="/set-lang/en/" class="lang-btn {% if language == 'en' %}active{% endif %}">EN</a>
     </div>
+    <button type="button" class="btn btn-secondary theme-toggle mobile-theme-toggle" data-theme-toggle aria-label="Toggle theme">
+        <span class="theme-toggle-icon"><i class="fas fa-sun"></i></span>
+    </button>
     <a href="#booking" class="btn btn-primary btn-full">
         {% if language == 'ru' %}Забронировать{% else %}Book Now{% endif %}
     </a>
@@ -151,6 +156,13 @@
             </div>
         {% endif %}
     </div>
+    {% if slides and slides|length > 1 %}
+    <div class="hero-slider-controls" role="tablist" aria-label="Hero slider navigation">
+        {% for slide in slides %}
+            <button class="hero-slider-dot{% if forloop.first %} active{% endif %}" type="button" data-slide="{{ forloop.counter0 }}" aria-label="Перейти к слайду {{ forloop.counter }}"></button>
+        {% endfor %}
+    </div>
+    {% endif %}
     {% if statistics %}
     <div class="container">
         <div class="hero-stats">
@@ -166,16 +178,40 @@
 </section>
 
 <script>
-// Simple hero slider autoplay
+// Hero slider autoplay with dot navigation
 ;(function(){
     const slides = document.querySelectorAll('.hero-slide');
+    const dots = document.querySelectorAll('.hero-slider-dot');
     if (!slides || slides.length < 2) return;
+
     let idx = 0;
-    setInterval(() => {
+    const changeSlide = (nextIdx) => {
         slides[idx].classList.remove('active');
-        idx = (idx + 1) % slides.length;
+        if (dots[idx]) dots[idx].classList.remove('active');
+        idx = nextIdx;
         slides[idx].classList.add('active');
-    }, 6000);
+        if (dots[idx]) dots[idx].classList.add('active');
+    };
+
+    let timer = setInterval(() => changeSlide((idx + 1) % slides.length), 7000);
+    const resetTimer = () => {
+        clearInterval(timer);
+        timer = setInterval(() => changeSlide((idx + 1) % slides.length), 7000);
+    };
+
+    dots.forEach((dot, dotIdx) => {
+        dot.addEventListener('click', () => {
+            if (idx === dotIdx) return;
+            changeSlide(dotIdx);
+            resetTimer();
+        });
+    });
+
+    const heroSection = document.querySelector('.hero');
+    if (heroSection) {
+        heroSection.addEventListener('mouseenter', () => clearInterval(timer));
+        heroSection.addEventListener('mouseleave', resetTimer);
+    }
 })();
 </script>
 
@@ -303,8 +339,16 @@
                         <input type="text" id="route" name="route" placeholder="{% if language == 'ru' %}Аэропорт → Отель{% else %}Airport → Hotel{% endif %}" required>
                     </div>
                     <div class="form-group">
+                        <label for="date">{% if language == 'ru' %}Дата поездки{% else %}Trip Date{% endif %}</label>
+                        <input type="date" id="date" name="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="time">{% if language == 'ru' %}Время поездки{% else %}Trip Time{% endif %}</label>
+                        <input type="time" id="time" name="time" required>
+                    </div>
+                    <div class="form-group textarea">
                         <label for="message">{% if language == 'ru' %}Комментарий{% else %}Message{% endif %}</label>
-                        <textarea id="message" name="message" rows="3" placeholder="{% if language == 'ru' %}Дополнительная информация...{% else %}Additional info...{% endif %}"></textarea>
+                        <textarea id="message" name="message" rows="4" placeholder="{% if language == 'ru' %}Дополнительная информация...{% else %}Additional info...{% endif %}"></textarea>
                     </div>
                 </div>
                 <button type="submit" class="btn btn-primary btn-full btn-lg">
@@ -425,7 +469,7 @@
         <div class="contact-grid">
 {% if site_settings.phone %}
             <div class="contact-card" data-animate>
-                <div class="contact-icon"><iclass="fas fa-phone"></i></div>
+                <div class="contact-icon"><i class="fas fa-phone"></i></div>
                 <h3 class="contact-title">{% if language == 'ru' %}Телефон{% else %}Phone{% endif %}</h3>
                 <p class="contact-value"><a href="tel:{{ site_settings.phone }}">{{ site_settings.phone }}</a></p>
             </div>
@@ -562,7 +606,7 @@ document.addEventListener('DOMContentLoaded', function(){
                 body: data,
             });
             if (res.ok) {
-                document.getElementById('successModal').style.display = 'block';
+                document.getElementById('successModal').classList.add('active');
                 form.reset();
             } else {
                 const json = await res.json();
@@ -574,7 +618,7 @@ document.addEventListener('DOMContentLoaded', function(){
     });
 });
 
-function closeModal(){ document.getElementById('successModal').style.display = 'none'; }
+function closeModal(){ document.getElementById('successModal').classList.remove('active'); }
 </script>
 
 {% endblock %}

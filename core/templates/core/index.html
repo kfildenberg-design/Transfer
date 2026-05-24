@@ -39,7 +39,6 @@
 <img src="{% static 'images/logos/Visit_Vienna2-Photoroom.png' %}" alt="Transfer Vienna" class="logo-img">
 <div class="logo-meta">
 <span class="logo-text">VIENNA <span class="logo-accent">TRANSFER</span></span>
-<span class="navbar-tagline">{% if language == 'ru' %}Премиум трансфер из/в аэропорт{% else %}Premium airport transfer{% endif %}</span>
 </div>
 </a>
 </div>
@@ -57,6 +56,9 @@
                 <span class="lang-divider">|</span>
                 <a href="/set-lang/en/" class="lang-btn {% if language == 'en' %}active{% endif %}">EN</a>
             </div>
+            <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle theme">
+                <span class="theme-toggle-icon"><i class="fas fa-sun"></i></span>
+            </button>
             {% if site_settings.phone %}
             <a href="tel:{{ site_settings.phone }}" class="btn header-phone">
                 <i class="fas fa-phone"></i>
@@ -97,6 +99,9 @@
 <a href="/set-lang/ru/" class="lang-btn {% if language == 'ru' %}active{% endif %}">RU</a>
 <a href="/set-lang/en/" class="lang-btn {% if language == 'en' %}active{% endif %}">EN</a>
 </div>
+<button type="button" class="btn btn-secondary theme-toggle mobile-theme-toggle" data-theme-toggle aria-label="Toggle theme">
+    <span class="theme-toggle-icon"><i class="fas fa-sun"></i></span>
+</button>
 <a href="#booking" class="btn btn-primary btn-full">
 {% if language == 'ru' %}Забронировать{% else %}Book now{% endif %}
 </a>
@@ -132,6 +137,35 @@
     </div>
 </div>
             {% endfor %}
+        {% elif hero_section %}
+            <div class="hero-slide active"{% if hero_section.image %} style="background-image: url('{{ hero_section.image.url }}');"{% endif %}>
+                <div class="hero-overlay"></div>
+                <div class="container">
+                    <div class="hero-content">
+                        {% if hero_section.badge %}
+                        <div class="hero-badge">{{ hero_section.badge }}</div>
+                        {% endif %}
+                        <h1 class="hero-title">
+                            {% if language == 'ru' %}{{ hero_section.title_ru|safe }}{% else %}{{ hero_section.title_en|safe }}{% endif %}
+                        </h1>
+                        <p class="hero-subtitle">
+                            {% if language == 'ru' %}{{ hero_section.subtitle_ru }}{% else %}{{ hero_section.subtitle_en }}{% endif %}
+                        </p>
+                        <div class="hero-buttons">
+                            <a href="#booking" class="btn btn-primary btn-lg">
+                                <i class="fas fa-arrow-right"></i>
+                                {% if language == 'ru' %}{{ hero_section.button_text_ru|default:'Забронировать сейчас' }}{% else %}{{ hero_section.button_text_en|default:'Book Now' }}{% endif %}
+                            </a>
+                            {% if hero_section.secondary_button_text_ru or hero_section.secondary_button_text_en %}
+                            <a href="#services" class="btn btn-secondary btn-lg">
+                                <i class="fas fa-info-circle"></i>
+                                {% if language == 'ru' %}{{ hero_section.secondary_button_text_ru|default:'Подробнее' }}{% else %}{{ hero_section.secondary_button_text_en|default:'Learn More' }}{% endif %}
+                            </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
         {% else %}
             <div class="hero-slide active">
                 <div class="hero-overlay"></div>
@@ -194,6 +228,50 @@
         </div>
     </div>
     {% endif %}
+</section>
+
+<section class="section" id="landscape-views">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-label">{% if language == 'ru' %}БОЛЬШЕ ПЕЙЗАЖЕЙ{% else %}MORE LANDSCAPES{% endif %}</span>
+            <h2 class="section-title">{% if language == 'ru' %}Красивые виды на каждом маршруте{% else %}Beautiful views on every transfer{% endif %}</h2>
+        </div>
+        {% if landscape_images.exists %}
+        <div class="routes-grid">
+            {% for landscape in landscape_images %}
+            <div class="route-card landscape-card" data-animate>
+                {% if landscape.image %}
+                <div class="route-image">
+                    <img src="{{ landscape.image.url }}" alt="{% if language == 'ru' %}{{ landscape.title_ru }}{% else %}{{ landscape.title_en }}{% endif %}">
+                </div>
+                {% endif %}
+                <div class="route-content">
+                    <h3 class="route-title">{% if language == 'ru' %}{{ landscape.title_ru }}{% else %}{{ landscape.title_en }}{% endif %}</h3>
+                    <p class="route-description">{% if language == 'ru' %}{{ landscape.caption_ru }}{% else %}{{ landscape.caption_en }}{% endif %}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="features-grid">
+            <div class="feature-card" data-animate>
+                <div class="feature-icon"><i class="fas fa-mountain"></i></div>
+                <h3 class="feature-title">{% if language == 'ru' %}Альпы и виноградники{% else %}Alps & Vineyards{% endif %}</h3>
+                <p class="feature-description">{% if language == 'ru' %}Пейзажи за городом и живописные виды, которые запоминаются надолго.{% else %}Countryside panoramas and scenic alpine vistas you will remember.{% endif %}</p>
+            </div>
+            <div class="feature-card" data-animate>
+                <div class="feature-icon"><i class="fas fa-water"></i></div>
+                <h3 class="feature-title">{% if language == 'ru' %}Речной берег Вены{% else %}Vienna Riverside{% endif %}</h3>
+                <p class="feature-description">{% if language == 'ru' %}Прогулки вдоль Дуная и красивые виды на исторический центр.{% else %}Riverside drives along the Danube and lovely city views.{% endif %}</p>
+            </div>
+            <div class="feature-card" data-animate>
+                <div class="feature-icon"><i class="fas fa-tree"></i></div>
+                <h3 class="feature-title">{% if language == 'ru' %}Лесные маршруты{% else %}Forest Routes{% endif %}</h3>
+                <p class="feature-description">{% if language == 'ru' %}Уютные поездки по зеленым дорогам с видом на природу.{% else %}Cozy rides through green roads with natural scenery.{% endif %}</p>
+            </div>
+        </div>
+        {% endif %}
+    </div>
 </section>
 
 <script>
@@ -296,6 +374,26 @@
             <!-- ПРАВАЯ ЧАСТЬ: 3D Модель -->
     <!-- ПРАВАЯ ЧАСТЬ: 3D Модель -->
             <div class="car-media" style="width: 100%; min-height: 420px;">
+                {% if car and car.embed_url %}
+                <div class="model-viewer-wrapper" style="width:100%; min-height:420px;">
+                    <iframe
+                        src="{{ car.embed_url }}"
+                        title="{% if language == 'ru' %}{{ car.title_ru }}{% else %}{{ car.title_en }}{% endif %}"
+                        frameborder="0"
+                        allow="autoplay; fullscreen; vr"
+                        allowfullscreen
+                        style="width:100%;height:100%;min-height:420px;border:none;"
+                    ></iframe>
+                </div>
+                {% elif car and car.photo %}
+                <div class="model-viewer-wrapper" style="width:100%; min-height:420px; display:flex; align-items:center; justify-content:center;">
+                    <img
+                        src="{{ car.photo.url }}"
+                        alt="{% if language == 'ru' %}{{ car.title_ru }}{% else %}{{ car.title_en }}{% endif %}"
+                        style="width:100%;height:auto;max-height:520px;object-fit:cover;"
+                    />
+                </div>
+                {% else %}
                 <div class="model-viewer-wrapper">
                     <model-viewer
                         id="carModelViewer"
@@ -319,10 +417,8 @@
                         </div>
                     </model-viewer>
                 </div>
-
-
-
-        </div>
+                {% endif %}
+            </div>
     </div>
 </section>
 

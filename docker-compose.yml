@@ -1,0 +1,64 @@
+version: '3.9'
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: gunicorn transfer_site.wsgi:application --bind 0.0.0.0:8000 --workers 3 --log-level info
+    env_file:
+      - .env
+    volumes:
+      - .:/app:cached
+    expose:
+      - "8000"
+    depends_on:
+      - db
+    restart: always
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: always
+
+  nginx:
+    image: nginx:stable-alpine
+    depends_on:
+      - web
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./transfer_site/staticfiles:/app/transfer_site/staticfiles:ro
+      - ./transfer_site/media:/app/transfer_site/media:ro
+      - ./letsencrypt:/etc/letsencrypt
+      - ./letsencrypt/www:/var/www/certbot
+    command: >
+      sh -c 'if [ ! -f /etc/letsencrypt/live/visitviennaservice.com/fullchain.pem ]; then
+        mkdir -p /etc/letsencrypt/live/visitviennaservice.com &&
+        openssl req -x509 -nodes -newkey rsa:2048 -days 1 \
+          -subj "/CN=visitviennaservice.com" \
+          -keyout /etc/letsencrypt/live/visitviennaservice.com/privkey.pem \
+          -out /etc/letsencrypt/live/visitviennaservice.com/fullchain.pem; 
+      fi && nginx -g "daemon off;"'
+    restart: always
+
+  certbot:
+    image: certbot/certbot
+    depends_on:
+      - nginx
+    volumes:
+      - ./letsencrypt:/etc/letsencrypt
+      - ./letsencrypt/www:/var/www/certbot
+    entrypoint: ["sh", "-c"]
+    command: "trap exit TERM; while :; do sleep 12h & wait $${!}; certbot renew --webroot -w /var/www/certbot --quiet; done"
+    restart: always
+
+volumes:
+  postgres_data:

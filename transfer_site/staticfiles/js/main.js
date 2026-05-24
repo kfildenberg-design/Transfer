@@ -207,8 +207,11 @@ document.addEventListener("DOMContentLoaded", function() {
     if (hero) {
         window.addEventListener("scroll", function() {
             const scrollY = window.scrollY;
-            // Subtle parallax effect
-            hero.style.backgroundPosition = `center ${scrollY * 0.5}px`;
+            const activeSlide = hero.querySelector('.hero-slide.active');
+            if (activeSlide) {
+                // Subtle parallax effect on the active hero slide
+                activeSlide.style.backgroundPosition = `center ${scrollY * 0.5}px`;
+            }
         });
     }
     

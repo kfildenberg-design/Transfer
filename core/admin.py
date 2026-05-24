@@ -3,7 +3,8 @@ from django import forms
 from django.db import models
 from .models import (
     SiteSettings, HeroSection, Service, Feature,
-    Statistic, FAQ, Testimonial, Route, Car, BookingRequest, HeroSlider
+    Statistic, FAQ, Testimonial, Route, Car, BookingRequest,
+    HeroSlider, LandscapeImage
 )
 
 admin.site.site_header = "Transfer Vienna Admin"
@@ -52,8 +53,28 @@ class SiteSettingsAdmin(BaseModelAdmin):
         formfield_overrides = {models.TextField: {'widget': CKEditorWidget}}
 
 
-# `HeroSection` is intentionally not registered here to avoid duplicate
-# hero configuration in admin. Use `HeroSlider` (multiple slides) instead.
+# `HeroSection` is registered here so the main hero block is editable in admin.
+# Use `HeroSlider` for optional multi-slide hero banners.
+@admin.register(HeroSection)
+class HeroSectionAdmin(BaseModelAdmin):
+    list_display = ['badge', 'title_ru', 'is_active']
+    list_editable = ['is_active']
+    search_fields = ['badge', 'title_ru', 'title_en']
+    fields = (
+        'badge',
+        ('title_ru', 'title_en'),
+        ('subtitle_ru', 'subtitle_en'),
+        ('button_text_ru', 'button_text_en'),
+        ('secondary_button_text_ru', 'secondary_button_text_en'),
+        'image',
+        'is_active',
+    )
+
+    def has_add_permission(self, request):
+        return False if self.model.objects.count() > 0 else super().has_add_permission(request)
+
+    def has_delete_permission(self, request, obj=None):
+        return False
 
 
 @admin.register(HeroSlider)
@@ -114,12 +135,26 @@ class RouteAdmin(BaseModelAdmin):
     search_fields = ['title_ru', 'title_en']
 
 
+@admin.register(LandscapeImage)
+class LandscapeImageAdmin(BaseModelAdmin):
+    list_display = ['title_ru', 'order', 'is_active']
+    list_editable = ['order', 'is_active']
+    search_fields = ['title_ru', 'title_en']
+    fields = (
+        ('title_ru', 'title_en'),
+        ('caption_ru', 'caption_en'),
+        'image',
+        'order',
+        'is_active',
+    )
+
+
 @admin.register(Car)
 class CarAdmin(BaseModelAdmin):
     list_display = ['title_ru', 'baggage', 'passengers', 'air_conditioning', 'order', 'is_active']
     list_editable = ['order', 'is_active']
     search_fields = ['title_ru', 'title_en']
-    fields = ['title_ru', 'title_en', 'description_ru', 'description_en', 'baggage', 'passengers', 'air_conditioning', 'order', 'is_active']
+    fields = ['title_ru', 'title_en', 'description_ru', 'description_en', 'photo', 'embed_url', 'baggage', 'passengers', 'air_conditioning', 'order', 'is_active']
 
 
 @admin.register(BookingRequest)

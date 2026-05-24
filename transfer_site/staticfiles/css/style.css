@@ -1399,29 +1399,50 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
    HOW IT WORKS SECTION
    ========================================================================== */
 .how-it-works-container {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 40px;
-    align-items: center;
-    position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 40px;
+  align-items: stretch;
+  justify-items: stretch;
+  grid-auto-rows: 1fr; /* ensures each grid row grows equally */
+  position: relative;
 }
 
 .how-it-works-container::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 0;
-    right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, var(--color-primary), transparent, var(--color-primary));
-    z-index: 0;
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-primary), transparent, var(--color-primary));
+  z-index: 0;
 }
 
-.step-item {
-    position: relative;
-    z-index: 1;
-    text-align: center;
+/* Force all step cards to stretch to the same height and avoid layout shifts */
+.how-it-works-container > .step-item {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: stretch;
+  height: 100%;
+  padding: 32px 28px;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 24px;
+  min-height: 120px;
+  transition: box-shadow 0.28s var(--transition), transform 0.28s var(--transition);
+  will-change: transform;
 }
+
+/* keep internal text from shrinking and allow description to grow */
+.how-it-works-container > .step-item * { flex-shrink: 0; }
+.how-it-works-container > .step-item .step-description { flex: 1 1 auto; margin-top: 12px; }
+
+/* disable any external hover transforms that could move cards around */
+.how-it-works-container > .step-item:hover { transform: translateY(0) !important; }
 
 .step-number {
     width: 80px;
@@ -2380,6 +2401,9 @@ body.menu-open {
     border-radius: 20px;
     text-align: left;
     display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
     align-items: flex-start;
     gap: 20px;
   }

@@ -3,6 +3,7 @@ Models for the transfer company website.
 All content is fully editable through Django admin.
 """
 
+from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
@@ -145,7 +146,11 @@ class Testimonial(models.Model):
     name = models.CharField(max_length=100, verbose_name=_('Имя клиента'))
     text_ru = models.TextField(max_length=1000, verbose_name=_('Отзыв (RU)'))
     text_en = models.TextField(max_length=1000, verbose_name=_('Отзыв (EN)'))
-    rating = models.PositiveSmallIntegerField(default=5, verbose_name=_('Рейтинг (1-5)'))
+    rating = models.PositiveSmallIntegerField(
+        default=5,
+        verbose_name=_('Рейтинг (1-5)'),
+        validators=[MinValueValidator(1), MaxValueValidator(5)],
+    )
     avatar = models.ImageField(upload_to='testimonials/', blank=True, verbose_name=_('Фото'))
     order = models.PositiveIntegerField(default=0, verbose_name=_('Порядок'))
     is_active = models.BooleanField(default=True, verbose_name=_('Показывать'))
@@ -178,11 +183,31 @@ class Route(models.Model):
         return self.title_ru
 
 
+class LandscapeImage(models.Model):
+    title_ru = models.CharField(max_length=200, verbose_name=_('Название (RU)'))
+    title_en = models.CharField(max_length=200, verbose_name=_('Название (EN)'))
+    caption_ru = models.CharField(max_length=200, blank=True, verbose_name=_('Подпись (RU)'))
+    caption_en = models.CharField(max_length=200, blank=True, verbose_name=_('Подпись (EN)'))
+    image = models.ImageField(upload_to='landscapes/', blank=True, verbose_name=_('Фото пейзажа'))
+    order = models.PositiveIntegerField(default=0, verbose_name=_('Порядок'))
+    is_active = models.BooleanField(default=True, verbose_name=_('Показывать'))
+
+    class Meta:
+        verbose_name = _('Картинка пейзажа')
+        verbose_name_plural = _('Картинки пейзажей')
+        ordering = ['order']
+
+    def __str__(self):
+        return self.title_ru
+
+
 class BookingRequest(models.Model):
     name = models.CharField(max_length=100, verbose_name=_('Имя'))
     phone = models.CharField(max_length=50, verbose_name=_('Телефон'))
     email = models.EmailField(blank=True, verbose_name=_('Email'))
     route = models.CharField(max_length=200, blank=True, verbose_name=_('Маршрут'))
+    date = models.DateField(blank=True, null=True, verbose_name=_('Дата'))
+    time = models.TimeField(blank=True, null=True, verbose_name=_('Время'))
     message = models.TextField(blank=True, verbose_name=_('Сообщение'))
     created_at = models.DateTimeField(auto_now_add=True, verbose_name=_('Создано'))
 

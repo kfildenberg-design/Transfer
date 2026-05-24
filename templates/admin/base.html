@@ -44,6 +44,11 @@
             {% block userlinks %}{% endblock %}
         </header>
 
+        <div class="breadcrumbs">
+            <a href="{% url 'admin:index' %}">{% trans "Home" %}</a>
+            {% if title %}<span class="breadcrumb-separator">›</span> {{ title }}{% endif %}
+        </div>
+
         <main class="admin-content">
             {% block content %}{% endblock %}
         </main>

@@ -93,45 +93,9 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     });
     
-    // Booking form with validation and premium UX
+    // Booking form support logic
     const bookingForm = document.getElementById("bookingForm");
     if (bookingForm) {
-        bookingForm.addEventListener("submit", function(e) {
-            e.preventDefault();
-            
-            // Basic validation
-            const from = document.getElementById("from");
-            const to = document.getElementById("to");
-            const date = document.getElementById("date");
-            const time = document.getElementById("time");
-            
-            let isValid = true;
-            
-            [from, to, date, time].forEach(function(field) {
-                if (field && !field.value.trim()) {
-                    field.classList.add("error");
-                    field.parentElement.classList.add("has-error");
-                    isValid = false;
-                } else if (field) {
-                    field.classList.remove("error");
-                    field.parentElement.classList.remove("has-error");
-                }
-            });
-            
-            if (isValid) {
-                const modal = document.getElementById("successModal");
-                if (modal) {
-                    modal.classList.add("active");
-                    // Add animation class
-                    setTimeout(() => {
-                        const content = modal.querySelector(".modal-content");
-                        if (content) content.style.animation = "slideInUp 0.5s ease forwards";
-                    }, 50);
-                }
-                this.reset();
-            }
-        });
-        
         // Remove error styling on input
         bookingForm.querySelectorAll("input, select").forEach(function(field) {
             field.addEventListener("input", function() {
@@ -207,8 +171,11 @@ document.addEventListener("DOMContentLoaded", function() {
     if (hero) {
         window.addEventListener("scroll", function() {
             const scrollY = window.scrollY;
-            // Subtle parallax effect
-            hero.style.backgroundPosition = `center ${scrollY * 0.5}px`;
+            const activeSlide = hero.querySelector('.hero-slide.active');
+            if (activeSlide) {
+                // Subtle parallax effect on the active hero slide
+                activeSlide.style.backgroundPosition = `center ${scrollY * 0.5}px`;
+            }
         });
     }
     
@@ -234,6 +201,41 @@ document.addEventListener("DOMContentLoaded", function() {
         const today = new Date().toISOString().split("T")[0];
         dateInput.setAttribute("min", today);
     }
+
+    // Theme switcher
+    const themeToggleButtons = document.querySelectorAll("[data-theme-toggle]");
+    const rootElement = document.body;
+
+    function updateThemeButtons(theme) {
+        themeToggleButtons.forEach(function(button) {
+            const icon = button.querySelector(".theme-toggle-icon i");
+            const label = button.querySelector(".theme-toggle-text");
+            if (icon) {
+                icon.classList.toggle("fa-sun", theme === "light");
+                icon.classList.toggle("fa-moon", theme === "dark");
+            }
+            if (label) {
+                label.textContent = theme === "light" ? (window.navigator.language.startsWith("ru") ? "Светлая" : "Light") : (window.navigator.language.startsWith("ru") ? "Тёмная" : "Dark");
+            }
+        });
+    }
+
+    function applyTheme(theme) {
+        rootElement.classList.toggle("light-theme", theme === "light");
+        localStorage.setItem("siteTheme", theme);
+        updateThemeButtons(theme);
+    }
+
+    const savedTheme = localStorage.getItem("siteTheme");
+    const defaultTheme = savedTheme || ((window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) ? "light" : "dark");
+    applyTheme(defaultTheme);
+
+    themeToggleButtons.forEach(function(button) {
+        button.addEventListener("click", function() {
+            const currentTheme = rootElement.classList.contains("light-theme") ? "light" : "dark";
+            applyTheme(currentTheme === "light" ? "dark" : "light");
+        });
+    });
     
     // Add focus effect to form elements
     document.querySelectorAll(".form-group input, .form-group select").forEach(function(field) {

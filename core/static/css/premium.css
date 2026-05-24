@@ -76,6 +76,14 @@
     background-clip: text;
 }
 
+body.light-theme .section-title {
+    background: none;
+    -webkit-background-clip: unset;
+    background-clip: unset;
+    -webkit-text-fill-color: var(--color-text);
+    color: var(--color-text);
+}
+
 /* Premium form styling with focus effects */
 .form-group input:focus,
 .form-group select:focus {
